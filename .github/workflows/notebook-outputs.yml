@@ -1,0 +1,35 @@
+name: Notebook outputs
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Check tracked notebook outputs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+
+          paths = subprocess.check_output(["git", "ls-files", "-z", "--", "*.ipynb"])
+          for name in filter(None, paths.decode().split("\0")):
+              notebook = json.loads(Path(name).read_text(encoding="utf-8"))
+              for index, cell in enumerate(notebook["cells"], 1):
+                  if cell["cell_type"] == "code" and (
+                      cell.get("outputs") or cell.get("execution_count") is not None
+                  ):
+                      raise SystemExit(f"{name}, cell {index}: strip notebook outputs before committing")
+          PY
