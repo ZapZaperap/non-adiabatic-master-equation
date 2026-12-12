@@ -1,4 +1,4 @@
-import sys
+import logging
 
 import numpy as np
 import qutip as qt
@@ -12,11 +12,12 @@ import scipy.integrate as scintegrate
 from scipy.integrate import quad
 from scipy.special import erfi
 import itertools
-import tqdm
 import pickle
 
 import matplotlib.pyplot as plt
 import time
+
+logger = logging.getLogger(__name__)
 
 
 def phase_matrix_t(t, fs):
@@ -587,7 +588,7 @@ def spm_signal(h_func, t_list, kwargs, basis_list, supp_keys=None, opts=None):
     fringe = np.arange(0, kwargs["τw"], dt)[1:]
 
     # Calculate propagation operators
-    prop_list = np.array(qt.propagator(h_func, t_list, args=kwargs, options=opts))
+    prop_list = qtools.qt_to_np(qt.propagator(h_func, t_list, args=kwargs, options=opts))
 
     # propagate interaction operators
     sp_list = np.einsum(
@@ -653,7 +654,7 @@ def kjj_stft_wrapper_new(
     :param kwargs: keyword arguments
     :param basis_list: list of basis operators. Expected to be a np.ndarray
     :param supp_keys: names of objects to be returned in `supp_dict`
-    :param opts: qt.Options object to be passed to `qt.mesolve`
+    :param opts: QuTiP solver options dictionary
     :param ω_list: List of frequencies. If None, sample 1000 points with range
     given by STFT window size `kwargs["τw"]`
     :return: list of kinetic coefficient matrices, supplemental dict
@@ -751,7 +752,7 @@ def kjj_stft_wrapper(
     :param kwargs: keyword arguments
     :param basis_list: list of basis operators. Expected to be a np.ndarray
     :param supp_keys: names of objects to be returned in `supp_dict`
-    :param opts: qt.Options object to be passed to `qt.mesolve`
+    :param opts: QuTiP solver options dictionary
     :param ω_list: List of frequencies. If None, sample 1000 points with range
     given by STFT window size `kwargs["τw"]`
     :return: list of kinetic coefficient matrices, supplemental dict
@@ -781,10 +782,10 @@ def kjj_stft_wrapper(
 
     t0 = time.time()
     # Propagator list
-    prop_list_convolve = np.array(
+    prop_list_convolve = qtools.qt_to_np(
         qt.propagator(h_func, t_list_convolve, args=kwargs, options=opts)
     )
-    print(f"Propagation time \t{(time.time() - t0):.4f} s")
+    logger.debug("Computed %d propagators in %.4f s", len(prop_list_convolve), time.time() - t0)
     prop_list = prop_list_convolve[fringe.size : -fringe.size]
 
     # "Anti-propagate" basis operators and expand in time-independent basis
@@ -1114,7 +1115,7 @@ class cgme_generator(me_generator):
             if "opts" in add_kwargs:
                 self.opts = add_kwargs["opts"]
             else:
-                self.opts = qt.Options(max_step=self.dt / 100)
+                self.opts = {"max_step": self.dt / 100}
 
             self.supp_dict = {}
             self.supers = self.op_basis_to_supers(self.basis_list)
@@ -1130,33 +1131,26 @@ class cgme_generator(me_generator):
         self.tA_list = tA_list
         self.dtA = self.tA_list[1] - self.tA_list[0]
         prop_list = np.zeros(shape=(self.t_list.size, 2 * self.tA_list.size - 1, 2, 2), dtype=complex)
-        Δt_flush = 10
-        t_flush = time.time()
-
+        progress_logger = logger
+        handler = None
         if isinstance(progress_bar, str):
-            #iterator = tqdm.tqdm(enumerate(self.t_list), total=self.t_list.size)
-            iterator = enumerate(self.t_list)
-            from contextlib import redirect_stdout, redirect_stderr
-            with open(progress_bar, 'w') as f:
-                with redirect_stdout(f):
-                    for i, t in iterator:
-                        print(f"{i+1} / {self.t_list.size} \t => {(i+1) / self.t_list.size} %")
-                        if time.time() - t_flush > Δt_flush:
-                            sys.stdout.flush()
-                            t_flush = time.time()
-                        prop_forw = qt.propagator(self.h, t + self.tA_list, args=self.kwargs)
-                        prop_back = qt.propagator(self.h, t - self.tA_list, args=self.kwargs)
-                        prop_list[i] = np.array(prop_back[1:][::-1] + prop_forw)
+            handler = logging.FileHandler(progress_bar, mode="w")
+            handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+            progress_logger = logging.Logger(f"{__name__}.propagation", level=logging.INFO)
+            progress_logger.addHandler(handler)
 
-        else:
-            if progress_bar is True:
-                iterator = tqdm.tqdm(enumerate(self.t_list), total=self.t_list.size)
-            else:
-                iterator = enumerate(self.t_list)
-            for i, t in iterator:
+        interval = max(1, (self.t_list.size + 9) // 10)
+        try:
+            for i, t in enumerate(self.t_list):
                 prop_forw = qt.propagator(self.h, t + self.tA_list, args=self.kwargs)
                 prop_back = qt.propagator(self.h, t - self.tA_list, args=self.kwargs)
-                prop_list[i] = np.array(prop_back[1:][::-1] + prop_forw)
+                prop_list[i] = qtools.qt_to_np(prop_back[1:][::-1] + prop_forw)
+                completed = i + 1
+                if progress_bar and (completed % interval == 0 or completed == self.t_list.size):
+                    progress_logger.info("Propagated %d of %d time points", completed, self.t_list.size)
+        finally:
+            if handler is not None:
+                handler.close()
 
         self.tA_list = np.array(list(-self.tA_list[1:][::-1]) + list(self.tA_list))
         self.prop_list = prop_list
@@ -1265,7 +1259,7 @@ class stft_generator(me_generator):
 
         self.opts = opts
         if self.opts is None:
-            self.opts = qt.Options(max_step=self.dt/100)
+            self.opts = {"max_step": self.dt / 100}
 
         self.supp_dict = {}
         self.store_results_τw = {}
@@ -1277,7 +1271,7 @@ class stft_generator(me_generator):
         if supp_keys is None:
             supp_keys = []
 
-        self.prop_list = np.array(
+        self.prop_list = qtools.qt_to_np(
             qt.propagator(self.h, self.t_list_convolve, options=self.opts, args=self.kwargs))
 
         # propagate interaction operators
