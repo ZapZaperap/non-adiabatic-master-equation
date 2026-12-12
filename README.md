@@ -1,0 +1,11 @@
+# Non-adiabatic master equation
+
+Research code for driven open quantum systems, including driven harmonic oscillators and two-level systems, optical Bloch equations, and spin squeezing. This repository is a reviewed migration of the original FU Berlin GitLab project.
+
+- `python/tools/` contains the bath-correlation, driven-system, and master-equation helpers.
+- `python/driven_tls/`, `python/squeezing/`, and `python/tian/` contain the reviewed analysis notebooks and the Tian cumulant code.
+- `python/driven_ho.ipynb` covers the driven harmonic oscillator.
+
+Use the same Python environment as the companion `jtools` package. The notebooks use NumPy, SciPy, QuTiP, Matplotlib, and NLopt for selected optimization examples. The Tian cumulant source also requires Julia.
+
+Install `nbstripout` into the active environment and run `nbstripout --install --attributes .gitattributes` once per clone. The Git clean filter removes saved code outputs and execution counts when notebooks are staged.

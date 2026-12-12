@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+*.h5
+*.hdf5
+*.h5py
+*.p
+*.pkl
+*.pickle
+*.npy
+*.npz
+/python/pickle/
+/python/squeezing/plots/
+/python/tian/cumulant_result_order_*.csv
