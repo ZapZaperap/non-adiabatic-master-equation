@@ -1065,7 +1065,9 @@ class me_generator:
         return h_super_evo, h_evo
 
     @staticmethod
-    def h(t, kwargs):
+    def h(t, kwargs=None, **parameters):
+        """Return the driven system Hamiltonian in the rotating frame."""
+        kwargs = parameters if kwargs is None else kwargs
         return me_generator.sx / 2 * kwargs["E0"] * kwargs["d"] * kwargs["dΩ_func"](t, kwargs) + \
                me_generator.sz / 2 * kwargs["dΔ_func"](t, kwargs)
 
@@ -1080,7 +1082,9 @@ class me_generator:
                kwargs["dΩ_func"](t, kwargs)
 
     @staticmethod
-    def h_lab(t, kwargs):
+    def h_lab(t, kwargs=None, **parameters):
+        """Return the driven system Hamiltonian in the lab frame."""
+        kwargs = parameters if kwargs is None else kwargs
         out = 0
         out += me_generator._hx_lab(t, kwargs) * me_generator.sx
         out += me_generator._hy_lab(t, kwargs) * me_generator.sy

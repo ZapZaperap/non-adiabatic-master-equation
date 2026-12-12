@@ -9,6 +9,7 @@ from scipy.signal import stft
 
 
 def lorentzian_spectral_density(ω, λ, Δ):
+    """Evaluate a Lorentzian centered at Δ with half-width λ and peak value 1/2."""
     Γ = 1
     # λ = kwargs["λ"]
     # Δ = kwargs["Δ"]
@@ -18,7 +19,9 @@ def lorentzian_spectral_density(ω, λ, Δ):
 lorentzian_spectral_density = np.vectorize(lorentzian_spectral_density, excluded=[1])
 
 
-def h_TLS_qt(t, kwargs):
+def h_TLS_qt(t, kwargs=None, **parameters):
+    """Return the driven TLS Hamiltonian from the detuning and drive callables."""
+    kwargs = parameters if kwargs is None else kwargs
     Δ = kwargs["Δ_func"](t, kwargs)
     Ω = kwargs["Ω_func"](t, kwargs)
     out = Δ * qt.sigmaz() + Ω * qt.sigmax()
@@ -31,6 +34,7 @@ h_TLS = np.vectorize(h_TLS_qt, excluded=[1])
 
 
 def Ω_lz(t, kwargs):
+    """Return the constant transverse coefficient for the Landau–Zener Hamiltonian."""
     Ω0 = kwargs["Ω0"]
     return Ω0 / 2
 
@@ -39,6 +43,7 @@ def Ω_lz(t, kwargs):
 
 
 def Δ_lz(t, kwargs):
+    """Return the longitudinal Landau–Zener coefficient νt/2."""
     ν = kwargs["ν"]
     return ν * t / 2
 
@@ -47,6 +52,7 @@ def Δ_lz(t, kwargs):
 
 
 def Ω_shaped_pulse(t, kwargs):
+    """Return the sinusoidal-squared transverse pulse with amplitude Ω0."""
     Ω0 = kwargs["Ω0"]
     ωc = kwargs["ωc"]
     return Ω0 * np.sin(ωc * t) ** 2
@@ -56,6 +62,7 @@ def Ω_shaped_pulse(t, kwargs):
 
 
 def Δ_shaped_pulse(t, kwargs):
+    """Return the constant detuning of the shaped pulse."""
     Δ = kwargs["Δ"]
     return Δ
 
@@ -64,6 +71,7 @@ def Δ_shaped_pulse(t, kwargs):
 
 
 def lri_dgl(t, y, kwargs):
+    """Return the two invariant-angle derivatives for an ODE solver."""
     η = y[0]
     ζ = y[1]
 
@@ -73,13 +81,11 @@ def lri_dgl(t, y, kwargs):
     dη = np.sin(ζ) * Ω
     dζ = -2 * (Δ - np.cos(ζ) / np.tan(2 * η) * Ω)
 
-    return [dη, dζ]
-
-
-lri_dgl = np.vectorize(lri_dgl, excluded=[1, 2])
+    return np.array([dη, dζ])
 
 
 def lri_phases(η, ζ, t_list, kwargs):
+    """Integrate the two invariant phases over the supplied times, starting from zero."""
     Δ = kwargs["Δ_func"](t_list, kwargs)
     Ω = kwargs["Ω_func"](t_list, kwargs)
 
@@ -89,12 +95,13 @@ def lri_phases(η, ζ, t_list, kwargs):
     dα_1 = -dζ * np.cos(η) ** 2 - Δ * np.cos(2 * η) - Ω * np.cos(ζ) * np.sin(2 * η)
     dα_2 = -dζ * np.sin(η) ** 2 + Δ * np.cos(2 * η) + Ω * np.cos(ζ) * np.sin(2 * η)
 
-    α_1 = scintegrate.cumtrapz(dα_1, t_list, initial=0)
-    α_2 = scintegrate.cumtrapz(dα_2, t_list, initial=0)
+    α_1 = scintegrate.cumulative_trapezoid(dα_1, t_list, initial=0)
+    α_2 = scintegrate.cumulative_trapezoid(dα_2, t_list, initial=0)
     return α_1, α_2
 
 
 def instantaneous_αy(η, ζ, t_list, kwargs):
+    """Return the four transition frequencies and three phase derivatives for y coupling."""
     Δ = kwargs["Δ_func"](t_list, kwargs)
     Ω = kwargs["Ω_func"](t_list, kwargs)
 
@@ -122,6 +129,7 @@ def instantaneous_αy(η, ζ, t_list, kwargs):
 
 
 def instantaneous_αx(η, ζ, t_list, kwargs):
+    """Return the four transition frequencies and three phase derivatives for x coupling."""
     Δ = kwargs["Δ_func"](t_list, kwargs)
     Ω = kwargs["Ω_func"](t_list, kwargs)
 
@@ -148,14 +156,17 @@ def instantaneous_αx(η, ζ, t_list, kwargs):
 
 
 def psi_1_lri(η, ζ):
+    """Construct the first normalized invariant eigenket from the two angles."""
     return qt.Qobj(np.array([np.cos(η) * np.exp(1j * ζ), np.sin(η)]))
 
 
 def psi_2_lri(η, ζ):
+    """Construct the second normalized invariant eigenket from the two angles."""
     return qt.Qobj(np.array([np.sin(η) * np.exp(1j * ζ), -np.cos(η)]))
 
 
 def lri_basis(η, ζ):
+    """Return the ordered pair of invariant eigenkets."""
     psi_1 = psi_1_lri(η, ζ)
     psi_2 = psi_2_lri(η, ζ)
 
@@ -163,6 +174,7 @@ def lri_basis(η, ζ):
 
 
 def state_list_lri(psi_0, η_sol, ζ_sol, t_list, kwargs):
+    """Propagate an initial ket from the first time through the invariant basis."""
     α_1_sol, α_2_sol = lri_phases(η_sol, ζ_sol, t_list, kwargs)
     psi_1, psi_2 = lri_basis(η_sol[0], ζ_sol[0])
     c1, c2 = psi_1.overlap(psi_0), psi_2.overlap(psi_0)
@@ -176,6 +188,7 @@ def state_list_lri(psi_0, η_sol, ζ_sol, t_list, kwargs):
 
 
 def u_list_lri(η_sol, ζ_sol, t_list, kwargs):
+    """Return the invariant-basis propagator from the first time to each sample."""
     α_1_sol, α_2_sol = lri_phases(η_sol, ζ_sol, t_list, kwargs)
     psi_1_0, psi_2_0 = lri_basis(η_sol[0], ζ_sol[0])
 
@@ -190,6 +203,7 @@ def u_list_lri(η_sol, ζ_sol, t_list, kwargs):
 
 
 def Σ_lri_list(η_sol, ζ_sol, t_list, kwargs):
+    """Return the four time-dependent outer-product series in 11, 12, 21, 22 order."""
     α_1_sol, α_2_sol = lri_phases(η_sol, ζ_sol, t_list, kwargs)
     psi_1_list = [
         np.exp(1j * α_1) * psi_1_lri(η, ζ) for η, ζ, α_1 in zip(η_sol, ζ_sol, α_1_sol)
@@ -205,6 +219,7 @@ def Σ_lri_list(η_sol, ζ_sol, t_list, kwargs):
 
 
 def ξx_lri_list(η_sol, ζ_sol):
+    """Return the four x-coupling amplitude series in 11, 12, 21, 22 order."""
     ξ_11 = np.sin(2 * η_sol) * np.cos(ζ_sol)
     ξ_22 = ξ_11
     ξ_12 = np.sqrt(1 - np.sin(2 * η_sol) ** 2 * np.cos(ζ_sol) ** 2)
@@ -213,6 +228,7 @@ def ξx_lri_list(η_sol, ζ_sol):
 
 
 def ξy_lri_list(η_sol, ζ_sol):
+    """Return the four y-coupling amplitude series in 11, 12, 21, 22 order."""
     ξ_11 = np.sin(2 * η_sol) * np.sin(ζ_sol)
     ξ_22 = ξ_11
     ξ_12 = np.sqrt(1 - np.sin(2 * η_sol) ** 2 * np.sin(ζ_sol) ** 2)
@@ -221,6 +237,7 @@ def ξy_lri_list(η_sol, ζ_sol):
 
 
 def ζη_adiabatic(t_list, kwargs):
+    """Return the adiabatic angles as an ordered pair (ζ, η)."""
     Δ, Ω = kwargs["Δ_func"](t_list, kwargs), kwargs["Ω_func"](t_list, kwargs)
     rabi = np.sqrt(Δ ** 2 + Ω ** 2)
     ζ = np.zeros_like(t_list)
@@ -229,4 +246,5 @@ def ζη_adiabatic(t_list, kwargs):
 
 
 def expand_op(op, basis):
+    """Return an operator's coefficients in a Hilbert–Schmidt orthogonal basis."""
     return np.array([(op * x.dag()).tr() / ((x * x.dag()).tr()) for x in basis])

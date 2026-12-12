@@ -14,6 +14,7 @@ def p_rep_matrix(kwargs):
     # out_1 is the P representation of relaxation coefficients Gamma in Table III
     # out_2 is the P representation of inhomogeneous terms gamma in Table IV
     # This is still general and in line with the paper
+    """Return the tables that map bath rates to Bloch-equation coefficients."""
     out_1 = np.zeros(shape=(5, 5))
     out_2 = np.zeros(shape=(2, 4))
     s = np.sin(kwargs["θ1"])
@@ -65,6 +66,7 @@ def p_rep_matrix(kwargs):
 
 
 def gamma_p_vec(kwargs):
+    """Return the symmetric and antisymmetric bath-rate vectors for the drive sidebands."""
     ω1, ν1, β = kwargs["ω1"], kwargs["ν1"], kwargs["β"]
     out1 = np.array([
         bcf.bcf_real(ω1 - ν1, kwargs) * (1 + np.exp(-β * (ω1 - ν1))),
@@ -84,6 +86,7 @@ def gamma_p_vec(kwargs):
 
 
 def d_gbe(kwargs):
+    """Return the drift matrix and constant source vector of the generalized Bloch equation."""
     Δω1 = kwargs["Δω1"]
     ε1 = kwargs["ε1"]
 
@@ -101,6 +104,7 @@ def d_gbe(kwargs):
     return d_mat, d_vec
 
 def c_mat_gbe(kwargs):
+    """Build the generalized Bloch-equation coefficient matrix in the Pauli basis."""
     Δω1 = kwargs["Δω1"]
     ε1 = kwargs["ε1"]
 
@@ -120,6 +124,7 @@ def c_mat_gbe(kwargs):
 
 
 def l_gbe(kwargs):
+    """Build the generalized Bloch-equation Liouvillian in the rotating frame."""
     Δω1 = kwargs["Δω1"]
     ε1 = kwargs["ε1"]
 
@@ -135,6 +140,7 @@ def l_gbe(kwargs):
 
 
 def gbe_eigenvectors(kwargs):
+    """Return the two driven-system kets associated with the mixing angle."""
     θ1 = kwargs["θ1"]
     v1 = qt.Qobj([[np.cos(θ1 / 2), np.sin(θ1 / 2)]]).dag()
     v2 = qt.Qobj([[-np.sin(θ1 / 2), np.cos(θ1 / 2)]]).dag()
@@ -143,6 +149,7 @@ def gbe_eigenvectors(kwargs):
 
 
 def gbe_f_list(kwargs):
+    """Return the dressed transition, population difference, and identity operators."""
     v1, v2 = gbe_eigenvectors(kwargs)
     F12 = v1 * v2.dag()
     F21 = v2 * v1.dag()
@@ -152,6 +159,7 @@ def gbe_f_list(kwargs):
 
 
 def l_sbe(kwargs):
+    """Return the standard Bloch-equation Liouvillian, Hamiltonian, and collapse operators."""
     ω0 = kwargs["ω0"]
     ε1 = kwargs["ε1"]
     Δω1 = kwargs["Δω1"]
@@ -172,6 +180,7 @@ def l_sbe(kwargs):
 
 
 def c_mat_cbe(kwargs, bcf_imag=False):
+    """Build the CBE coefficient matrix from the drive sideband correlations."""
     θ1 = kwargs["θ1"]
     ω1 = kwargs["ω1"]
     ν1 = kwargs["ν1"]
