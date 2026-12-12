@@ -1,0 +1,2182 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Spin squeezing", "Section",
+ CellChangeTimes->{{3.674836265169943*^9, 
+  3.6748362680608006`*^9}},ExpressionUUID->"22a4e58a-4fd9-4111-a2dd-\
+4dea78ccd880"],
+
+Cell["\<\
+The following is a Mathematica notebook working with the spin squeezing \
+theory from M. Kitagawa and M. Ueda paper in Phys. Rev. A 47, 5138 (1993) \
+http://dx.doi.org/10.1103/PhysRevA.47.5138\
+\>", "Text",
+ CellChangeTimes->{{3.67490729674522*^9, 
+  3.6749073406819487`*^9}},ExpressionUUID->"0bda4b78-9179-43cd-87fd-\
+02229ab7289e"],
+
+Cell[CellGroupData[{
+Cell["Symmetric states", "Subsection",
+ CellChangeTimes->{{3.6748380997354784`*^9, 
+  3.674838101970261*^9}},ExpressionUUID->"6c8f8e49-397f-496a-8620-\
+9094b28576de"],
+
+Cell[TextData[{
+ "We are going to study the squeezing properties of spin states made from N \
+spin s=1/2 subsystems. We can do several simplifications. The most obvious \
+one is that we will start and thus stay with the Hilbert space spanned by \
+symmetric states, ",
+ Cell[BoxData[
+  SuperscriptBox[
+   TemplateBox[{"\[Phi]"},
+    "Ket"], 
+   RowBox[{"\[CircleTimes]", "N"}]]],ExpressionUUID->
+  "12358c87-a53e-426d-995a-e786294b60ce"],
+ ". This basis is made from states with maximal angular momentum ",
+ Cell[BoxData[
+  TemplateBox[{
+    RowBox[{
+      FractionBox["N", "2"], ",", "m"}]},
+   "Ket"]],ExpressionUUID->"4fd17fa3-ab55-43d7-b70e-f910a558cbbb"],
+ " for ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"m", "=", 
+     RowBox[{"-", 
+      FractionBox["N", "2"]}]}], ",", "...", ",", 
+    FractionBox["N", "2"]}], TraditionalForm]],ExpressionUUID->
+  "6e701640-8460-4203-b0e4-f1bcfc53cb1c"],
+ ". We start by writing the representation of angular momentum operators with \
+total spin S=N/2."
+}], "Text",
+ CellChangeTimes->{{3.674836270608048*^9, 3.674836294782505*^9}, {
+  3.6748366356370754`*^9, 3.67483673636661*^9}, {3.6748370054023905`*^9, 
+  3.674837017184898*^9}, {3.67483769583105*^9, 3.6748377092543135`*^9}, {
+  3.6748799366815057`*^9, 
+  3.6748799392825575`*^9}},ExpressionUUID->"473ec2c2-800f-4326-8156-\
+d599a45c95aa"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "Jz", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Jz", "[", "Nspins_", "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"j", "=", 
+        RowBox[{"Nspins", "/", "2"}]}], ",", 
+       RowBox[{"nstates", "=", 
+        RowBox[{"Nspins", "+", "1"}]}], ",", 
+       RowBox[{"n0", "=", 
+        RowBox[{
+         RowBox[{"Nspins", "/", "2"}], "+", "1"}]}]}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"SparseArray", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"m", "+", "n0"}], ",", 
+            RowBox[{"m", "+", "n0"}]}], "}"}], "\[Rule]", 
+          RowBox[{"N", "[", "m", "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"m", ",", 
+           RowBox[{"-", "j"}], ",", "j"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"nstates", ",", "nstates"}], "}"}]}], "]"}]}], "]"}]}], 
+  ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.6748370335928984`*^9, 3.6748370492820807`*^9}, {
+  3.674837111193329*^9, 3.674837139805685*^9}, {3.6748371889069476`*^9, 
+  3.6748372004557447`*^9}, {3.674837248621071*^9, 3.674837338365544*^9}, {
+  3.674837974528305*^9, 3.67483797626292*^9}},
+ CellLabel->"In[23]:=",ExpressionUUID->"4dbbb97c-791b-49c3-a370-7aeb4c0bef53"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "Jplus", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Jplus", "[", "Nspins_", "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"j", "=", 
+        RowBox[{"Nspins", "/", "2"}]}], ",", 
+       RowBox[{"nstates", "=", 
+        RowBox[{"Nspins", "+", "1"}]}], ",", 
+       RowBox[{"n0", "=", 
+        RowBox[{
+         RowBox[{"Nspins", "/", "2"}], "+", "1"}]}]}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"SparseArray", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"m", "+", "1", "+", "n0"}], ",", 
+            RowBox[{"m", "+", "n0"}]}], "}"}], "\[Rule]", 
+          RowBox[{"N", "[", 
+           SqrtBox[
+            RowBox[{
+             RowBox[{"j", 
+              RowBox[{"(", 
+               RowBox[{"j", "+", "1"}], ")"}]}], "-", 
+             RowBox[{"m", 
+              RowBox[{"(", 
+               RowBox[{"m", "+", "1"}], ")"}]}]}]], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"m", ",", 
+           RowBox[{"-", "j"}], ",", 
+           RowBox[{"j", "-", "1"}]}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"nstates", ",", "nstates"}], "}"}]}], "]"}]}], "]"}]}], 
+  ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.674837367696494*^9, 3.674837413076377*^9}, {
+  3.674837979528884*^9, 3.674837982466344*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"c21af60b-288b-436e-8d8d-7b8460554eaf"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "Jminus", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Jminus", "[", "Nspins_", "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"j", "=", 
+        RowBox[{"Nspins", "/", "2"}]}], ",", 
+       RowBox[{"nstates", "=", 
+        RowBox[{"Nspins", "+", "1"}]}], ",", 
+       RowBox[{"n0", "=", 
+        RowBox[{
+         RowBox[{"Nspins", "/", "2"}], "+", "1"}]}]}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"SparseArray", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"m", "-", "1", "+", "n0"}], ",", 
+            RowBox[{"m", "+", "n0"}]}], "}"}], "\[Rule]", 
+          RowBox[{"N", "[", 
+           SqrtBox[
+            RowBox[{
+             RowBox[{"j", 
+              RowBox[{"(", 
+               RowBox[{"j", "+", "1"}], ")"}]}], "-", 
+             RowBox[{"m", 
+              RowBox[{"(", 
+               RowBox[{"m", "-", "1"}], ")"}]}]}]], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"m", ",", 
+           RowBox[{
+            RowBox[{"-", "j"}], "+", "1"}], ",", "j"}], "}"}]}], "]"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"nstates", ",", "nstates"}], "}"}]}], "]"}]}], "]"}]}], 
+  ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.6748374249686003`*^9, 3.674837443720228*^9}, {
+  3.674837985045039*^9, 3.6748379903109303`*^9}},
+ CellLabel->"In[5]:=",ExpressionUUID->"0c66a3f2-a071-4e16-b0a4-a835b7f4f1bc"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "Jx", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Jx", "[", "Nspins_", "]"}], ":=", 
+   RowBox[{"0.5", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Jplus", "[", "Nspins", "]"}], "+", 
+      RowBox[{"Jminus", "[", "Nspins", "]"}]}], ")"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Clear", "[", "Jy", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Jy", "[", "Nspins_", "]"}], ":=", 
+   RowBox[{"0.5", "\[ImaginaryI]", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Jplus", "[", "Nspins", "]"}], "-", 
+      RowBox[{"Jminus", "[", "Nspins", "]"}]}], ")"}]}]}], ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.6748374725670586`*^9, 3.6748375078051963`*^9}, {
+  3.674837671734765*^9, 3.6748376813291674`*^9}, {3.67483799340536*^9, 
+  3.6748380020781093`*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"e54fb60b-59c9-4582-8275-101bffd88ef0"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Jx", "[", "1", "]"}], "//", "MatrixForm"}]], "Input",
+ CellChangeTimes->{{3.674841715668335*^9, 
+  3.6748417218411207`*^9}},ExpressionUUID->"bf1cada6-6395-4a4d-a668-\
+3a049ad568ea"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Jz", "[", "1", "]"}], "//", "MatrixForm"}]], "Input",
+ CellChangeTimes->{{3.674841725513135*^9, 3.674841728935645*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"1cf28b46-fb2a-40ed-a71b-35accb781857"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["Variances", "Subsection",
+ CellChangeTimes->{{3.674878010604958*^9, 
+  3.6748780118682394`*^9}},ExpressionUUID->"0fdcd63f-a41a-42a7-a05c-\
+07da0d449579"],
+
+Cell["\<\
+The following are the normalized variances. The problem with this function is \
+that it works with the \[OpenCurlyDoubleQuote]canonical\
+\[CloseCurlyDoubleQuote] variables and does not give the directions of \
+optimal squeezing.\
+\>", "Text",
+ CellChangeTimes->{{3.674878031276739*^9, 
+  3.674878082228744*^9}},ExpressionUUID->"ae3d6a55-d722-41d9-84bd-\
+79f1f726df5a"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Var", "[", "\[Psi]_", "]"}], ":=", "\[IndentingNewLine]", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"Nspins", "=", 
+      RowBox[{
+       RowBox[{"Length", "[", "\[Psi]", "]"}], "-", "1"}]}], "}"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Sx\[Psi]", "=", 
+         RowBox[{
+          RowBox[{"Jx", "[", "Nspins", "]"}], ".", "\[Psi]"}]}], ",", 
+        RowBox[{"Sy\[Psi]", "=", 
+         RowBox[{
+          RowBox[{"Jy", "[", "Nspins", "]"}], ".", "\[Psi]"}]}], ",", 
+        RowBox[{"Sz\[Psi]", "=", 
+         RowBox[{
+          RowBox[{"Jz", "[", "Nspins", "]"}], ".", "\[Psi]"}]}]}], "}"}], ",",
+       "\[IndentingNewLine]", 
+      RowBox[{"(*", " ", 
+       RowBox[{
+        RowBox[{"Angular", " ", "momentum", " ", "averages", " ", 
+         RowBox[{"\[LeftAngleBracket]", 
+          SubscriptBox["S", "x"], "\[RightAngleBracket]"}]}], ",", 
+        RowBox[{"\[LeftAngleBracket]", 
+         SubscriptBox["S", "y"], "\[RightAngleBracket]"}], ",", 
+        RowBox[{"\[LeftAngleBracket]", 
+         SubscriptBox["S", "z"], "\[RightAngleBracket]"}]}], " ", "*)"}], 
+      "\[IndentingNewLine]", 
+      RowBox[{"Module", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"meanX", "=", 
+           RowBox[{
+            RowBox[{"\[Psi]", "\[Conjugate]"}], ".", "Sx\[Psi]"}]}], ",", 
+          RowBox[{"meanY", "=", 
+           RowBox[{
+            RowBox[{"\[Psi]", "\[Conjugate]"}], ".", "Sy\[Psi]"}]}], ",", 
+          RowBox[{"meanZ", "=", 
+           RowBox[{
+            RowBox[{"\[Psi]", "\[Conjugate]"}], ".", "Sz\[Psi]"}]}]}], "}"}], 
+        ",", "\[IndentingNewLine]", 
+        RowBox[{"(*", " ", 
+         RowBox[{
+          RowBox[{"Variances", " ", 
+           SuperscriptBox[
+            RowBox[{"(", 
+             SubscriptBox["\[CapitalDelta]S", "\[Alpha]"], ")"}], "2"]}], "=", 
+          RowBox[{
+           RowBox[{"\[LeftAngleBracket]", 
+            RowBox[{
+             SubscriptBox["S", "\[Alpha]"], 
+             SubscriptBox["S", "\[Alpha]"]}], "\[RightAngleBracket]"}], "-", 
+           SuperscriptBox[
+            RowBox[{"\[LeftAngleBracket]", 
+             SubscriptBox["S", "\[Alpha]"], "\[RightAngleBracket]"}], 
+            "2"]}]}], " ", "*)"}], "\[IndentingNewLine]", 
+        RowBox[{"Module", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"varX", "=", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"Sx\[Psi]", "\[Conjugate]"}], ".", "Sx\[Psi]"}], "-", 
+              SuperscriptBox["meanX", "2"]}]}], ",", 
+            RowBox[{"varY", "=", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"Sy\[Psi]", "\[Conjugate]"}], ".", "Sy\[Psi]"}], "-", 
+              SuperscriptBox["meanY", "2"]}]}], ",", 
+            RowBox[{"varZ", "=", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"Sz\[Psi]", "\[Conjugate]"}], ".", "Sz\[Psi]"}], "-", 
+              SuperscriptBox["meanZ", "2"]}]}]}], "}"}], ",", 
+          "\[IndentingNewLine]", 
+          RowBox[{"Re", "[", 
+           RowBox[{"{", 
+            RowBox[{
+            "meanX", ",", "meanY", ",", "meanZ", ",", "varX", ",", "varY", 
+             ",", "varZ"}], "}"}], "]"}]}], "]"}]}], "]"}]}], "]"}]}], 
+   "]"}]}]], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.674840554503977*^9, 3.6748408145073996`*^9}, {
+  3.674841704292138*^9, 3.6748417051828475`*^9}, {3.6749076770592117`*^9, 
+  3.6749076994283624`*^9}},
+ CellLabel->"In[11]:=",ExpressionUUID->"68681d57-022c-4a6c-9d01-6e9d6eb0527a"],
+
+Cell["We solve this by computing the full covariance matrix", "Text",
+ CellChangeTimes->{{3.6748780876203175`*^9, 3.6748781074683027`*^9}, {
+   3.6748897563616886`*^9, 3.6748897572336907`*^9}, 
+   3.6748901012665143`*^9},ExpressionUUID->"ad6a0d62-24e1-4344-a44f-\
+f8d80080b9cc"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Cov", "[", "\[Psi]_", "]"}], ":=", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Compute", " ", "the", " ", "average", " ", "value", " ", "of", " ", "the",
+     " ", "angular", " ", "momentum", " ", "operators", " ", "and", " ", 
+    "covariance", " ", "matrix"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"Nspins", "=", 
+      RowBox[{
+       RowBox[{"Length", "[", "\[Psi]", "]"}], "-", "1"}]}], "}"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Sx\[Psi]", "=", 
+         RowBox[{
+          RowBox[{"Jx", "[", "Nspins", "]"}], ".", "\[Psi]"}]}], ",", 
+        RowBox[{"Sy\[Psi]", "=", 
+         RowBox[{
+          RowBox[{"Jy", "[", "Nspins", "]"}], ".", "\[Psi]"}]}], ",", 
+        RowBox[{"Sz\[Psi]", "=", 
+         RowBox[{
+          RowBox[{"Jz", "[", "Nspins", "]"}], ".", "\[Psi]"}]}]}], "}"}], ",",
+       "\[IndentingNewLine]", 
+      RowBox[{"(*", " ", 
+       RowBox[{
+        RowBox[{"Angular", " ", "momentum", " ", "averages", " ", 
+         RowBox[{"\[LeftAngleBracket]", 
+          SubscriptBox["S", "x"], "\[RightAngleBracket]"}]}], ",", 
+        RowBox[{"\[LeftAngleBracket]", 
+         SubscriptBox["S", "y"], "\[RightAngleBracket]"}], ",", 
+        RowBox[{"\[LeftAngleBracket]", 
+         SubscriptBox["S", "z"], "\[RightAngleBracket]"}]}], " ", "*)"}], 
+      "\[IndentingNewLine]", 
+      RowBox[{"Module", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"meanX", "=", 
+           RowBox[{
+            RowBox[{"\[Psi]", "\[Conjugate]"}], ".", "Sx\[Psi]"}]}], ",", 
+          RowBox[{"meanY", "=", 
+           RowBox[{
+            RowBox[{"\[Psi]", "\[Conjugate]"}], ".", "Sy\[Psi]"}]}], ",", 
+          RowBox[{"meanZ", "=", 
+           RowBox[{
+            RowBox[{"\[Psi]", "\[Conjugate]"}], ".", "Sz\[Psi]"}]}]}], "}"}], 
+        ",", "\[IndentingNewLine]", 
+        RowBox[{"(*", " ", 
+         RowBox[{
+          RowBox[{"Covariances", " ", 
+           SubscriptBox["C", "\[Alpha]\[Beta]"]}], "=", 
+          RowBox[{
+           RowBox[{"\[LeftAngleBracket]", 
+            RowBox[{
+             SubscriptBox["S", "\[Alpha]"], 
+             SubscriptBox["S", "\[Beta]"]}], "\[RightAngleBracket]"}], "-", 
+           RowBox[{
+            RowBox[{"\[LeftAngleBracket]", 
+             SubscriptBox["S", "\[Alpha]"], "\[RightAngleBracket]"}], 
+            RowBox[{"\[LeftAngleBracket]", 
+             SubscriptBox["S", "\[Beta]"], "\[RightAngleBracket]"}]}]}]}], 
+         " ", "*)"}], "\[IndentingNewLine]", 
+        RowBox[{"Module", "[", 
+         RowBox[{
+          RowBox[{"{", "\[IndentingNewLine]", 
+           RowBox[{"cov", "=", 
+            RowBox[{"Re", "[", 
+             RowBox[{
+              RowBox[{"(", GridBox[{
+                 {
+                  RowBox[{
+                   RowBox[{"Sx\[Psi]", "\[Conjugate]"}], ".", "Sx\[Psi]"}], 
+                  RowBox[{
+                   RowBox[{"Sx\[Psi]", "\[Conjugate]"}], ".", "Sy\[Psi]"}], 
+                  RowBox[{
+                   RowBox[{"Sx\[Psi]", "\[Conjugate]"}], ".", "Sz\[Psi]"}]},
+                 {
+                  RowBox[{
+                   RowBox[{"Sy\[Psi]", "\[Conjugate]"}], ".", "Sx\[Psi]"}], 
+                  RowBox[{
+                   RowBox[{"Sy\[Psi]", "\[Conjugate]"}], ".", "Sy\[Psi]"}], 
+                  RowBox[{
+                   RowBox[{"Sy\[Psi]", "\[Conjugate]"}], ".", "Sz\[Psi]"}]},
+                 {
+                  RowBox[{
+                   RowBox[{"Sz\[Psi]", "\[Conjugate]"}], ".", "Sx\[Psi]"}], 
+                  RowBox[{
+                   RowBox[{"Sz\[Psi]", "\[Conjugate]"}], ".", "Sy\[Psi]"}], 
+                  RowBox[{
+                   RowBox[{"Sz\[Psi]", "\[Conjugate]"}], ".", "Sz\[Psi]"}]}
+                }], ")"}], "-", 
+              RowBox[{
+               RowBox[{"(", GridBox[{
+                  {"meanX"},
+                  {"meanY"},
+                  {"meanZ"}
+                 }], ")"}], ".", 
+               RowBox[{"(", GridBox[{
+                  {"meanX", "meanY", "meanZ"}
+                 }], ")"}]}]}], "]"}]}], "}"}], ",", "\[IndentingNewLine]", 
+          RowBox[{"Re", "[", 
+           RowBox[{"{", 
+            RowBox[{"meanX", ",", "meanY", ",", "meanZ", ",", "cov"}], "}"}], 
+           "]"}]}], "]"}]}], "]"}]}], "]"}]}], "]"}]}]], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.6748781082213545`*^9, 3.674878369687312*^9}, {
+  3.674879241422859*^9, 3.6748792731575823`*^9}, {3.674889903962496*^9, 
+  3.6748899045326395`*^9}, {3.6748901060924053`*^9, 3.674890114508195*^9}, {
+  3.6749075834742894`*^9, 3.6749076586445017`*^9}, {3.6749077019071217`*^9, 
+  3.6749077088987513`*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"ebab8987-8e64-4e2f-8047-c6098745950c"],
+
+Cell["With this we can compute the minimal covariance matrices", "Text",
+ CellChangeTimes->{{3.674890117634119*^9, 
+  3.6748901239855003`*^9}},ExpressionUUID->"89d3b7e2-e925-439c-b2b5-\
+c56dedcb47df"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "MinCov", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"MinCov", "[", "\[Psi]_", "]"}], ":=", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Compute", " ", "the", " ", "covariance", " ", "matrix", " ", "and", " ", 
+    "the", " ", "average", " ", "spin"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"s", "=", 
+      RowBox[{"Cov", "[", "\[Psi]", "]"}]}], "}"}], ",", 
+    "\[IndentingNewLine]", " ", 
+    RowBox[{"(*", " ", 
+     RowBox[{
+     "We", " ", "diagonalize", " ", "the", " ", "covariance", " ", "matrix", 
+      " ", "and", " ", "add", " ", "it", " ", "to", " ", "the", " ", "list"}],
+      " ", "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"Join", "[", 
+     RowBox[{
+      RowBox[{"s", "[", 
+       RowBox[{"[", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", "2", ",", "3"}], "}"}], "]"}], "]"}], ",", 
+      RowBox[{"Sort", "[", 
+       RowBox[{"Re", "[", 
+        RowBox[{"Eigenvalues", "[", 
+         RowBox[{"s", "[", 
+          RowBox[{"[", "4", "]"}], "]"}], "]"}], "]"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"s", "[", 
+        RowBox[{"[", "4", "]"}], "]"}], "}"}]}], "]"}]}], "]"}]}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.67489012923635*^9, 3.67489019206672*^9}, {
+  3.6748904332336884`*^9, 3.674890436705484*^9}, {3.6749075398264513`*^9, 
+  3.6749075771956263`*^9}},
+ CellLabel->"In[13]:=",ExpressionUUID->"739c8221-7ba8-4ce6-be78-123153f1aa26"],
+
+Cell["\<\
+We can also do this along directions orthoginal to the spin orientation\
+\>", "Text",
+ CellChangeTimes->{{3.674890117634119*^9, 3.6748901239855003`*^9}, {
+  3.674890211018221*^9, 
+  3.6748902227936087`*^9}},ExpressionUUID->"72d00859-a09d-41a7-9823-\
+a11a06fde839"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "MinCov2D", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"MinCov2D", "[", "\[Psi]_", "]"}], ":=", "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "We", " ", "start", " ", "with", " ", "the", " ", "spin", " ", 
+    "covariance", " ", "matrix"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"s", "=", 
+      RowBox[{"Cov", "[", "\[Psi]", "]"}]}], "}"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"(*", " ", 
+     RowBox[{"Average", " ", "orientation", " ", "of", " ", "spin"}], " ", 
+     "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"v1", "=", 
+        RowBox[{"Normalize", "[", 
+         RowBox[{"s", "[", 
+          RowBox[{"[", 
+           RowBox[{"{", 
+            RowBox[{"1", ",", "2", ",", "3"}], "}"}], "]"}], "]"}], "]"}]}], 
+       "}"}], ",", "\[IndentingNewLine]", 
+      RowBox[{"(*", " ", 
+       RowBox[{
+       "Projector", " ", "onto", " ", "space", " ", "orthogonal", " ", "to", 
+        " ", "v1"}], " ", "*)"}], "\[IndentingNewLine]", 
+      RowBox[{"Module", "[", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"Port", "=", 
+          RowBox[{
+           RowBox[{"IdentityMatrix", "[", "3", "]"}], "-", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"{", "v1", "}"}], "\[ConjugateTranspose]"}], ".", 
+            RowBox[{"{", "v1", "}"}]}]}]}], "}"}], ",", 
+        RowBox[{"(*", " ", 
+         RowBox[{
+         "Extract", " ", "the", " ", "part", " ", "of", " ", "the", " ", 
+          RowBox[{"cov", ".", " ", "matrix"}], " ", "in", " ", "the", " ", 
+          "orthogonal", " ", "space"}], " ", "*)"}], "\[IndentingNewLine]", 
+        RowBox[{"Module", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"c", "=", 
+            RowBox[{"Port", ".", 
+             RowBox[{"s", "[", 
+              RowBox[{"[", "4", "]"}], "]"}], ".", "Port"}]}], "}"}], ",", 
+          "\[IndentingNewLine]", 
+          RowBox[{"Module", "[", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"\[Lambda]", "=", 
+              RowBox[{"Sort", "[", 
+               RowBox[{"Re", "[", 
+                RowBox[{"Eigenvalues", "[", "c", "]"}], "]"}], "]"}]}], "}"}],
+             ",", "\[IndentingNewLine]", 
+            RowBox[{"Join", "[", 
+             RowBox[{
+              RowBox[{"s", "[", 
+               RowBox[{"[", 
+                RowBox[{"{", 
+                 RowBox[{"1", ",", "2", ",", "3"}], "}"}], "]"}], "]"}], ",", 
+              RowBox[{"\[Lambda]", "[", 
+               RowBox[{"[", 
+                RowBox[{"{", 
+                 RowBox[{"2", ",", "3"}], "}"}], "]"}], "]"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"s", "[", 
+                RowBox[{"[", "4", "]"}], "]"}], "}"}]}], "]"}]}], "]"}]}], 
+         "]"}]}], "]"}]}], "]"}]}], "]"}]}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.67489012923635*^9, 3.67489019206672*^9}, {
+  3.6748902261069803`*^9, 3.6748903621240053`*^9}, {3.674890438683775*^9, 
+  3.674890441818174*^9}, {3.674890507150121*^9, 3.674890510156148*^9}, {
+  3.6749074547255373`*^9, 3.674907536099225*^9}},
+ CellLabel->"In[15]:=",ExpressionUUID->"35e35d6f-12b4-4ead-8381-24b7b30692ef"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["Coherent spin states and uncertainties", "Subsection",
+ CellChangeTimes->{{3.674839815072834*^9, 
+  3.674839820870225*^9}},ExpressionUUID->"583e82ad-f73f-4082-ade4-\
+9d74b94ffb60"],
+
+Cell["We also need states with well defined angular momentum", "Text",
+ CellChangeTimes->{{3.6748378115130253`*^9, 
+  3.6748378185603123`*^9}},ExpressionUUID->"7f25ff6f-408a-46e8-b420-\
+bfbc083be800"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "\[Psi]", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"\[Psi]", "[", 
+    RowBox[{"N_", ",", "m_"}], "]"}], ":=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"If", "[", 
+      RowBox[{
+       RowBox[{"r", "\[Equal]", "m"}], ",", "1.0", ",", "0.0"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"r", ",", 
+       RowBox[{
+        RowBox[{"-", "N"}], "/", "2"}], ",", 
+       RowBox[{"N", "/", "2"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"\[Psi]", "[", "N_", "]"}], ":=", 
+   RowBox[{"\[Psi]", "[", 
+    RowBox[{"N", ",", 
+     RowBox[{
+      RowBox[{"-", "N"}], "/", "2"}]}], "]"}]}], ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.6748378415002375`*^9, 3.674837848016817*^9}, {
+  3.674837905489716*^9, 3.6748379678556247`*^9}, {3.674838005672258*^9, 
+  3.67483805038006*^9}},
+ CellLabel->"In[17]:=",ExpressionUUID->"2df748ed-283e-4cc0-87c4-2c391d61a7c1"],
+
+Cell[TextData[{
+ "Note that this state is aligned along the Z axis, pointing towards ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[LeftAngleBracket]", 
+    SubscriptBox["S", "z"], "\[RightAngleBracket]"}], TraditionalForm]],
+  ExpressionUUID->"beab74d6-ea2e-4386-b632-01443cce5e14"],
+ "=N/2. Note also that the variance of ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["S", "z"], TraditionalForm]],ExpressionUUID->
+  "677d628b-6e0a-458d-9baf-e30e2bbf6e10"],
+ " is zero, but the other ones are N/4"
+}], "Text",
+ CellChangeTimes->{{3.674906793713545*^9, 
+  3.6749068359297123`*^9}},ExpressionUUID->"edabb61d-58fc-418a-a080-\
+930f8c353ffa"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Var", "[", 
+  RowBox[{"\[Psi]", "[", "30", "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.6748898581771855`*^9, 
+  3.6748898632661815`*^9}},ExpressionUUID->"e1a7275c-15d9-4700-8509-\
+ab65dd3a53af"]
+}, Open  ]],
+
+Cell["We will also need spin coherent states", "Text",
+ CellChangeTimes->{{3.674838160429786*^9, 3.6748381653524847`*^9}, {
+  3.6749077257375717`*^9, 
+  3.6749077309934235`*^9}},ExpressionUUID->"866c510b-a220-4bb1-a3f8-\
+9fe2f236d650"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "\[Psi]css", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"\[Psi]css", "[", 
+    RowBox[{"Nspins_", ",", "\[Theta]_", ",", "\[Phi]_"}], "]"}], ":=", 
+   "\[IndentingNewLine]", 
+   RowBox[{"Table", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"Which", "[", 
+      RowBox[{
+       RowBox[{"n", "\[Equal]", "0"}], ",", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"Sin", "[", 
+          FractionBox["\[Theta]", "2"], "]"}], "Nspins"], 
+        RowBox[{"Exp", "[", 
+         RowBox[{"\[ImaginaryI]", " ", 
+          RowBox[{"(", "Nspins", ")"}], "\[Phi]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"n", "\[Equal]", "Nspins"}], ",", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"Cos", "[", 
+          FractionBox["\[Theta]", "2"], "]"}], "n"], 
+        RowBox[{"Exp", "[", 
+         RowBox[{"\[ImaginaryI]", " ", 
+          RowBox[{"(", 
+           RowBox[{"Nspins", "-", "n"}], ")"}], "\[Phi]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", "True", ",", 
+       RowBox[{
+        SqrtBox[
+         RowBox[{"Binomial", "[", 
+          RowBox[{"Nspins", ",", "n"}], "]"}]], 
+        SuperscriptBox[
+         RowBox[{"Sin", "[", 
+          FractionBox["\[Theta]", "2"], "]"}], 
+         RowBox[{"Nspins", "-", "n"}]], 
+        SuperscriptBox[
+         RowBox[{"Cos", "[", 
+          FractionBox["\[Theta]", "2"], "]"}], "n"], 
+        RowBox[{"Exp", "[", 
+         RowBox[{"\[ImaginaryI]", " ", 
+          RowBox[{"(", 
+           RowBox[{"Nspins", "-", "n"}], ")"}], "\[Phi]"}], "]"}]}]}], "]"}], 
+     ",", 
+     RowBox[{"{", 
+      RowBox[{"n", ",", "0", ",", "Nspins"}], "}"}]}], "]"}]}], 
+  ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.67483816658669*^9, 3.674838274582936*^9}, {
+  3.6748383169780717`*^9, 3.674838367498743*^9}, {3.6748384020493083`*^9, 
+  3.6748384101130075`*^9}, {3.6748397083424273`*^9, 3.6748397215784674`*^9}, {
+  3.6748399590515203`*^9, 3.6748400159324303`*^9}, {3.6748412414292917`*^9, 
+  3.6748412494302783`*^9}, {3.6748417621732993`*^9, 3.6748418787951093`*^9}, {
+  3.6748419144864497`*^9, 3.674841956428398*^9}, {3.674903063726919*^9, 
+  3.67490307914863*^9}},
+ CellLabel->"In[20]:=",ExpressionUUID->"0401442c-8681-4630-a585-9661b901decf"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"\[Psi]css", "[", 
+  RowBox[{"2", ",", "0", ",", "0"}], "]"}]], "Input",
+ CellChangeTimes->{{3.925267342189828*^9, 3.9252673584179*^9}, {
+  3.925267399328844*^9, 3.925267399733901*^9}, {3.9258122555526247`*^9, 
+  3.925812275185542*^9}, {3.925812306623219*^9, 3.925812339162281*^9}, {
+  3.925812431859582*^9, 3.9258124323999577`*^9}, {3.9258135179582644`*^9, 
+  3.9258135184254427`*^9}},
+ CellLabel->"In[51]:=",ExpressionUUID->"679be423-4c8c-4dc7-9d4e-2c1d17e96ec9"]
+}, Open  ]],
+
+Cell["\<\
+Coherent spin states are oriented along various directions. Hence, the \
+variances of the standard angular momentum operators are not the smallest ones\
+\>", "Text",
+ CellChangeTimes->{{3.674906845385395*^9, 
+  3.6749068651773386`*^9}},ExpressionUUID->"e2af4334-3fac-46d4-ab4d-\
+2a0484052d60"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Var", "[", 
+  RowBox[{"\[Psi]css", "[", 
+   RowBox[{"30", ",", "0.5", ",", "1"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.674889873260666*^9, 3.67488988070617*^9}, {
+  3.6749030837638464`*^9, 
+  3.674903090657916*^9}},ExpressionUUID->"2edb35b2-6168-4494-8560-\
+7dd61eecdb33"]
+}, Open  ]],
+
+Cell["\<\
+Instead we can use the covariance matrix to show that one angular momentum \
+direction is perfectly well defined and the other two have the standard \
+Heisenberg-limited variance\
+\>", "Text",
+ CellChangeTimes->{{3.6749068670738235`*^9, 
+  3.674906899417375*^9}},ExpressionUUID->"3e2cf0ed-4e90-42b1-909c-\
+dc0035ee786a"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"MinCov", "[", 
+   RowBox[{"\[Psi]css", "[", 
+    RowBox[{"30", ",", "0.5", ",", "1"}], "]"}], "]"}], "[", 
+  RowBox[{"[", 
+   RowBox[{";;", 
+    RowBox[{"-", "2"}]}], "]"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"MinCov", "[", 
+    RowBox[{"\[Psi]css", "[", 
+     RowBox[{"30", ",", "0.5", ",", "1"}], "]"}], "]"}], "[", 
+   RowBox[{"[", 
+    RowBox[{"-", "1"}], "]"}], "]"}], "//", "MatrixForm"}]}], "Input",
+ CellChangeTimes->{{3.674889882630525*^9, 3.6748898868021812`*^9}, {
+  3.6748903781153555`*^9, 3.674890378441405*^9}, {3.925811080579941*^9, 
+  3.925811120060362*^9}},
+ CellLabel->"In[40]:=",ExpressionUUID->"6476971c-8aba-4a4c-bd9e-a4e800d73152"]
+}, Open  ]],
+
+Cell["With this we can build the Q representation", "Text",
+ CellChangeTimes->{{3.674879972689805*^9, 
+  3.6748799790895643`*^9}},ExpressionUUID->"9262a89b-eb36-4b83-ada1-\
+1eba432787c5"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"Q", "[", 
+    RowBox[{"\[Theta]_", ",", "\[Phi]_", ",", "\[Psi]_"}], "]"}], ":=", 
+   "\[IndentingNewLine]", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"Nspins", "=", 
+       RowBox[{
+        RowBox[{"Length", "[", "\[Psi]", "]"}], "-", "1"}]}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"(", 
+        RowBox[{"Nspins", "+", "1"}], ")"}], 
+       RowBox[{"4", "\[Pi]"}]], 
+      SuperscriptBox[
+       RowBox[{"Abs", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"\[Psi]css", "[", 
+           RowBox[{"Nspins", ",", "\[Theta]", ",", "\[Phi]"}], "]"}], 
+          "\[Conjugate]"}], ".", "\[Psi]"}], "]"}], "2"]}]}], "]"}]}], 
+  ";"}]], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.6748799799848375`*^9, 3.674880037668599*^9}, {
+  3.6748801031000943`*^9, 3.6748801367468567`*^9}},
+ CellLabel->"In[22]:=",ExpressionUUID->"b871dc7d-c34d-4ec7-965a-2227bfe424c2"],
+
+Cell["\<\
+And finally we have the possibility of plotting variances and uncertainties \
+using this Q function:\
+\>", "Text",
+ CellChangeTimes->{{3.674838304195141*^9, 3.6748383136026444`*^9}, {
+  3.674838414738451*^9, 3.674838424895793*^9}, {3.6749069260418587`*^9, 
+  3.6749069309373846`*^9}},ExpressionUUID->"f88d3d0f-ff2d-4654-b129-\
+239c0b15e2cd"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "Linspace", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Linspace", "[", 
+    RowBox[{"a_", ",", "b_", ",", "Npoints_"}], "]"}], ":=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"a", "+", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"b", "-", "a"}], ")"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"Npoints", "-", "1"}], ")"}]}], "i"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "0", ",", 
+       RowBox[{"Npoints", "-", "1"}]}], "}"}]}], "]"}]}], ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.674838440100281*^9, 3.674838566363696*^9}, {
+   3.674838669100312*^9, 3.67483869993141*^9}, {3.674838907655778*^9, 
+   3.674838973662821*^9}, 3.6749069215727215`*^9},
+ CellLabel->"In[25]:=",ExpressionUUID->"f755df06-7ba2-4a19-bbe4-c83f17c08b7b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"PlotCSS", "[", "\[Psi]_", "]"}], ":=", "\[IndentingNewLine]", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"Nspins", "=", 
+       RowBox[{
+        RowBox[{"Length", "[", "\[Psi]", "]"}], "-", "1"}]}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"maxoverlap", "=", 
+         RowBox[{
+          RowBox[{"Quiet", "[", 
+           RowBox[{"FindMaximum", "[", 
+            RowBox[{
+             SqrtBox[
+              RowBox[{"Q", "[", 
+               RowBox[{"\[Theta]", ",", "\[Phi]", ",", "\[Psi]"}], "]"}]], 
+             ",", 
+             RowBox[{"{", 
+              RowBox[{"\[Theta]", ",", "0.13"}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"\[Phi]", ",", 
+               RowBox[{"-", "0.5"}]}], "}"}]}], "]"}], "]"}], "[", 
+          RowBox[{"[", "1", "]"}], "]"}]}], "}"}], ",", "\[IndentingNewLine]", 
+       RowBox[{"Module", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"myf", "=", 
+           RowBox[{"Function", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"\[Theta]", ",", "\[Phi]"}], "}"}], ",", 
+             SqrtBox[
+              RowBox[{
+               RowBox[{"Q", "[", 
+                RowBox[{"\[Theta]", ",", "\[Phi]", ",", "\[Psi]"}], "]"}], 
+               "/", "maxoverlap"}]]}], "]"}]}], "}"}], ",", 
+         "\[IndentingNewLine]", 
+         RowBox[{"SphericalPlot3D", "[", 
+          RowBox[{"1", ",", 
+           RowBox[{"{", 
+            RowBox[{"\[Theta]", ",", "0", ",", "\[Pi]"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"\[Phi]", ",", "0", ",", 
+             RowBox[{"2", " ", "\[Pi]"}]}], "}"}], ",", 
+           RowBox[{"PlotPoints", "\[Rule]", "30"}], ",", 
+           "\[IndentingNewLine]", 
+           RowBox[{"ColorFunction", "\[Rule]", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"Darker", "[", 
+               RowBox[{"White", ",", 
+                RowBox[{"myf", "[", 
+                 RowBox[{"#4", ",", "#5"}], "]"}]}], "]"}], "&"}], ")"}]}], 
+           ",", "\[IndentingNewLine]", 
+           RowBox[{"PlotRange", "\[Rule]", "Full"}], ",", 
+           RowBox[{"ColorFunctionScaling", "\[Rule]", "False"}], ",", 
+           RowBox[{"ViewVector", "\[Rule]", 
+            RowBox[{"5", "*", 
+             RowBox[{"Normalize", "[", 
+              RowBox[{
+               RowBox[{"Var", "[", "\[Psi]", "]"}], "[", 
+               RowBox[{"[", 
+                RowBox[{"{", 
+                 RowBox[{"1", ",", "2", ",", "3"}], "}"}], "]"}], "]"}], 
+              "]"}]}]}], ",", "\[IndentingNewLine]", 
+           RowBox[{"AxesLabel", "\[Rule]", 
+            RowBox[{"{", 
+             RowBox[{"\"\<x\>\"", ",", "\"\<y\>\"", ",", "\"\<z\>\""}], 
+             "}"}]}], ",", 
+           RowBox[{"Mesh", "\[Rule]", "3"}], ",", 
+           RowBox[{"MeshStyle", "\[Rule]", "Dashed"}]}], "]"}]}], "]"}]}], 
+      "]"}]}], "]"}]}], ";"}]], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.674839250323128*^9, 3.6748393658045497`*^9}, {
+  3.674839435328944*^9, 3.674839478833764*^9}, {3.674839578750803*^9, 
+  3.674839619645501*^9}, {3.674839676292169*^9, 3.674839697919422*^9}, {
+  3.674840918800942*^9, 3.6748409333181276`*^9}, {3.674841053659108*^9, 
+  3.6748410606132135`*^9}, {3.6748413007010508`*^9, 3.674841314437214*^9}, {
+  3.6748413512064347`*^9, 3.67484137994388*^9}, {3.674842370466839*^9, 
+  3.6748423746550684`*^9}, {3.674842419488036*^9, 3.674842424269439*^9}, {
+  3.6748424716502657`*^9, 3.6748425002128935`*^9}, {3.6748800700697365`*^9, 
+  3.674880085797406*^9}, {3.6748801738560734`*^9, 3.6748801860471907`*^9}, {
+  3.6749031173317785`*^9, 3.6749031242139626`*^9}},
+ CellLabel->"In[27]:=",ExpressionUUID->"b820df82-77ea-4444-87ae-3c721389fa3b"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "PlotCSSFlat", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"PlotCSSFlat", "[", "\[Psi]_", "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"Nspins", "=", 
+       RowBox[{
+        RowBox[{"Length", "[", "\[Psi]", "]"}], "-", "1"}]}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", "}"}], ",", "\[IndentingNewLine]", 
+       RowBox[{"Module", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"myf", "=", 
+           RowBox[{"Function", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"\[Theta]", ",", "\[Phi]"}], "}"}], ",", 
+             SqrtBox[
+              RowBox[{"Q", "[", 
+               RowBox[{"\[Theta]", ",", "\[Phi]", ",", "\[Psi]"}], "]"}]]}], 
+            "]"}]}], "}"}], ",", "\[IndentingNewLine]", 
+         RowBox[{"ContourPlot", "[", 
+          RowBox[{
+           RowBox[{"myf", "[", 
+            RowBox[{
+             RowBox[{"\[Theta]", "*", "Pi"}], ",", 
+             RowBox[{"\[Phi]", "*", "Pi"}]}], "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"\[Phi]", ",", "0", ",", "2"}], " ", "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"\[Theta]", ",", "0", ",", "1"}], "}"}], ",", 
+           "\[IndentingNewLine]", 
+           RowBox[{"PlotPoints", "\[Rule]", "30"}], ",", 
+           "\[IndentingNewLine]", 
+           RowBox[{"FrameLabel", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<\[Phi]/\[Pi]\>\"", ",", "\"\<\[Theta]/\[Pi]\>\""}], 
+             "}"}]}], ",", "\[IndentingNewLine]", 
+           RowBox[{"PlotRange", "\[Rule]", "All"}], ",", 
+           "\[IndentingNewLine]", 
+           RowBox[{"ColorFunctionScaling", "->", "False"}], ",", 
+           "\[IndentingNewLine]", 
+           RowBox[{"PlotLegends", "->", "Automatic"}]}], 
+          "\[IndentingNewLine]", "]"}]}], "]"}]}], "]"}]}], "]"}]}], 
+  ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.92718965965543*^9, 3.9271896966506233`*^9}, {
+  3.9271897298498163`*^9, 3.927189903691125*^9}, {3.927189959013454*^9, 
+  3.927190061394045*^9}, {3.9271908535541973`*^9, 3.927190856888629*^9}},
+ CellLabel->"In[86]:=",ExpressionUUID->"a08ccb91-f6b4-4462-bcba-7b4075996f62"],
+
+Cell["\<\
+We do this for a spin coherent state. Note that PlotCSS points the camera to \
+the point of largest overlap in the sphere of CSS orientations.\
+\>", "Text",
+ CellChangeTimes->{{3.6749069355054283`*^9, 
+  3.674906960337414*^9}},ExpressionUUID->"9969d432-a613-4377-9f1d-\
+df23a227836f"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"PlotCSS", "[", 
+  RowBox[{"\[Psi]css", "[", 
+   RowBox[{"10", ",", "0", ",", "0"}], "]"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"PlotCSSFlat", "[", 
+  RowBox[{"\[Psi]css", "[", 
+   RowBox[{"10", ",", "0", ",", "0"}], "]"}], "]"}]}], "Input",
+ CellChangeTimes->{{3.6749028944330683`*^9, 3.674902904698041*^9}, {
+  3.9271900664440107`*^9, 3.927190066688697*^9}},
+ CellLabel->"In[79]:=",ExpressionUUID->"8a274440-0c0a-4f32-b74d-577565625c62"]
+}, Open  ]],
+
+Cell["We change the CSS orientation and the camera is moved:", "Text",
+ CellChangeTimes->{{3.6749069659534044`*^9, 
+  3.674906973249729*^9}},ExpressionUUID->"0faa1066-fb81-4038-8840-\
+e31c46987810"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"PlotCSS", "[", 
+  RowBox[{"\[Psi]css", "[", 
+   RowBox[{"40", ",", 
+    RowBox[{"\[Pi]", "/", "2"}], ",", "0.0"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.6748389682713213`*^9, 3.674838985132823*^9}, {
+   3.674839514587803*^9, 3.6748395259013567`*^9}, 3.674839561654872*^9, {
+   3.6748396534305267`*^9, 3.6748396541806593`*^9}, {3.674839758129243*^9, 
+   3.6748397660987954`*^9}, {3.67484149908158*^9, 3.67484150023827*^9}, {
+   3.6748801457076316`*^9, 
+   3.6748801457456927`*^9}},ExpressionUUID->"f5c5220b-40c9-454c-a87d-\
+204d9393a557"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[TextData[{
+ "Squeezing ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["Jz", "2"], TraditionalForm]],ExpressionUUID->
+  "02d19723-0052-4afa-9787-0afac4610326"],
+ " Hamiltonian"
+}], "Subsection",
+ CellChangeTimes->{{3.674840066875499*^9, 3.6748400727976594`*^9}, {
+   3.674902601777678*^9, 3.674902610790234*^9}, 
+   3.6749073785532413`*^9},ExpressionUUID->"c9e60c7d-4c84-4601-8ca8-\
+65ff1275e767"],
+
+Cell["We work with the squeezing Hamiltonian", "Text",
+ CellChangeTimes->{{3.674840074845047*^9, 
+  3.6748400838303604`*^9}},ExpressionUUID->"c9b55b91-ab52-4ff0-83d6-\
+369af90bf208"],
+
+Cell[BoxData[
+ RowBox[{"H", "=", 
+  RowBox[{"\[Chi]", " ", 
+   SubsuperscriptBox["J", "z", "2"]}]}]], "DisplayFormula",
+ CellChangeTimes->{{3.6748400935186205`*^9, 3.674840128913373*^9}, 
+   3.6748415330855694`*^9},ExpressionUUID->"9d499e02-5b67-4a22-af7a-\
+76b27977a987"],
+
+Cell["which stretches a state that is initially polarized along X.", "Text",
+ CellChangeTimes->{{3.6748401156931477`*^9, 3.6748401253192387`*^9}, {
+  3.6748415354604645`*^9, 
+  3.6748415366952047`*^9}},ExpressionUUID->"4017c58a-94bb-400c-b758-\
+48fad96d59c8"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"\[Psi]sq", "[", 
+   RowBox[{"Nspins_", ",", "\[Mu]_"}], "]"}], ":=", "\[IndentingNewLine]", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"J", "=", 
+      RowBox[{"Jz", "[", "Nspins", "]"}]}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"H", "=", 
+        SuperscriptBox["J", "2"]}], "}"}], ",", "\[IndentingNewLine]", 
+      RowBox[{"MatrixExp", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", "\[ImaginaryI]"}], " ", 
+           RowBox[{"\[Mu]", "/", "2"}]}], ")"}], " ", "H"}], ",", " ", 
+        RowBox[{"\[Psi]css", "[", 
+         RowBox[{"Nspins", ",", 
+          RowBox[{"\[Pi]", "/", "2.0"}], ",", "0.0"}], "]"}]}], "]"}]}], 
+     "]"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.6748402450987854`*^9, 3.6748402491464524`*^9}, {
+  3.6748403856894073`*^9, 3.674840458337769*^9}, {3.6748405013111057`*^9, 
+  3.674840508561894*^9}, {3.674841517193131*^9, 3.674841529303856*^9}, {
+  3.6748415831530523`*^9, 3.6748415928806167`*^9}, {3.6748420868176036`*^9, 
+  3.6748420889272113`*^9}},ExpressionUUID->"7e521de4-4cfb-42ed-b113-\
+96458ad8edf0"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"PlotCSS", "[", 
+  RowBox[{"\[Psi]sq", "[", 
+   RowBox[{"40", ",", "0.075"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.6749094840100822`*^9, 
+  3.674909502674258*^9}},ExpressionUUID->"b81fc80b-5e9f-4b69-9daa-\
+6403dbfbebc5"]
+}, Open  ]],
+
+Cell["\<\
+The following are plots from Ueda\[CloseCurlyQuote]s paper and show a \
+coherent spin state at various degrees of squeezing\
+\>", "Text",
+ CellChangeTimes->{{3.6748422490479765`*^9, 3.6748422576425753`*^9}, {
+  3.674906985850063*^9, 
+  3.6749069972335215`*^9}},ExpressionUUID->"fcce8234-6960-46b0-b95c-\
+4daf7b83404b"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Quiet", "[", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"PlotCSS", "[", 
+     RowBox[{"\[Psi]sq", "[", 
+      RowBox[{"40", ",", "0.0"}], "]"}], "]"}], ",", 
+    RowBox[{"PlotCSS", "[", 
+     RowBox[{"\[Psi]sq", "[", 
+      RowBox[{"40", ",", "0.199"}], "]"}], "]"}], ",", 
+    RowBox[{"PlotCSS", "[", 
+     RowBox[{"\[Psi]sq", "[", 
+      RowBox[{"40", ",", "0.399"}], "]"}], "]"}]}], "}"}], "]"}]], "Input",
+ CellChangeTimes->{{3.6748389682713213`*^9, 3.674838985132823*^9}, {
+   3.674839514587803*^9, 3.6748395259013567`*^9}, 3.674839561654872*^9, {
+   3.6748396534305267`*^9, 3.6748396541806593`*^9}, {3.674839758129243*^9, 
+   3.6748397660987954`*^9}, {3.674840474292297*^9, 3.6748404897626905`*^9}, {
+   3.674842023685564*^9, 3.674842073050495*^9}, {3.6748421088823633`*^9, 
+   3.674842109523138*^9}, {3.6748421433236265`*^9, 3.674842143636221*^9}, {
+   3.6748422605645056`*^9, 3.6748422807229123`*^9}, {3.674842320180239*^9, 
+   3.674842324883831*^9}},ExpressionUUID->"16ecc6b7-8aed-4262-ac84-\
+92ab864d083c"]
+}, Open  ]],
+
+Cell["Note that ordinary variances do not seem squeezed", "Text",
+ CellChangeTimes->{{3.674890537009415*^9, 3.6748905428097687`*^9}, {
+  3.6749070067223377`*^9, 
+  3.6749070076738815`*^9}},ExpressionUUID->"920471c6-8fb4-49f6-a18b-\
+f37a53242d5c"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Var", "[", 
+       RowBox[{"\[Psi]sq", "[", 
+        RowBox[{"30", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "4", "]"}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"Var", "[", 
+       RowBox[{"\[Psi]sq", "[", 
+        RowBox[{"30", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "5", "]"}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"Var", "[", 
+       RowBox[{"\[Psi]sq", "[", 
+        RowBox[{"30", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "6", "]"}], "]"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Mu]", ",", "0", ",", "2"}], "}"}], ",", 
+   RowBox[{"PlotLegends", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<\!\(\*SuperscriptBox[SubscriptBox[\(\[CapitalDelta]S\), \(x\)], \(2\
+\)]\)\>\"", ",", 
+      "\"\<\!\(\*SuperscriptBox[SubscriptBox[\(\[CapitalDelta]S\), \(y\)], \
+\(2\)]\)\>\"", ",", 
+      "\"\<\!\(\*SuperscriptBox[SubscriptBox[\(\[CapitalDelta]S\), \(z\)], \
+\(2\)]\)\>\""}], "}"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.6748425880271173`*^9, 3.6748426663014393`*^9}, {
+  3.674842810356881*^9, 
+  3.674842923947096*^9}},ExpressionUUID->"8eacbdd4-9244-4a9a-9bba-\
+d319cdc097c3"]
+}, Open  ]],
+
+Cell["\<\
+This is so because the squeezing happens along some direction on the ZY plane \
+which rotates with the Hamiltonian H. One possibility is to compute the \
+covariance matrix and diagonalize it to find the optimal squeezing direction\
+\>", "Text",
+ CellChangeTimes->{{3.6748905453694167`*^9, 3.674890575801654*^9}, {
+  3.674907012897686*^9, 
+  3.674907029801715*^9}},ExpressionUUID->"e134c13b-ab05-4f38-97f9-\
+af8ee0fc1fef"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"MinCov", "[", 
+       RowBox[{"\[Psi]sq", "[", 
+        RowBox[{"30", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "4", "]"}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"MinCov", "[", 
+       RowBox[{"\[Psi]sq", "[", 
+        RowBox[{"30", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "5", "]"}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"MinCov", "[", 
+       RowBox[{"\[Psi]sq", "[", 
+        RowBox[{"30", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "6", "]"}], "]"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Mu]", ",", "0", ",", "2"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.6748425880271173`*^9, 3.6748426663014393`*^9}, {
+   3.674842810356881*^9, 3.674842923947096*^9}, {3.6748791853676195`*^9, 
+   3.674879192030114*^9}, 3.6748899960995865`*^9, {3.6748904226697865`*^9, 
+   3.674890427079562*^9}},ExpressionUUID->"c0bf88b8-fe12-4984-9519-\
+ba2c582529b9"]
+}, Open  ]],
+
+Cell[TextData[{
+ "This procedure has the problem that it shows zero uncertainty along the \
+direction along which the spin is well defined, which is not the relevant \
+plane. It is better to focus just on the part that happens on the directions \
+which are orthogonal to ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", 
+    RowBox[{"\[LeftAngleBracket]", 
+     SubscriptBox["S", "x"]}]}], TraditionalForm]],ExpressionUUID->
+  "55c75237-c4c1-4c8e-aea6-bba8e8d2adca"],
+ "\[RightAngleBracket], ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[LeftAngleBracket]", 
+    SubscriptBox["S", "y"]}], TraditionalForm]],ExpressionUUID->
+  "4ad2018e-3bc3-4407-84f1-413304da3f51"],
+ "\[RightAngleBracket], ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[LeftAngleBracket]", 
+    SubscriptBox["S", "z"]}], TraditionalForm]],ExpressionUUID->
+  "258283e9-0f83-4e91-bffa-8948f04a6468"],
+ "\[RightAngleBracket]). This is what MinCov2D does:"
+}], "Text",
+ CellChangeTimes->{{3.6748905845854087`*^9, 3.6748905954097548`*^9}, {
+  3.6749070371458654`*^9, 
+  3.674907099097949*^9}},ExpressionUUID->"ff16d997-2144-45b8-8f51-\
+3e427b73424b"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"MinCov2D", "[", 
+       RowBox[{"\[Psi]sq", "[", 
+        RowBox[{"8", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "4", "]"}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"MinCov2D", "[", 
+       RowBox[{"\[Psi]sq", "[", 
+        RowBox[{"16", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "4", "]"}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"MinCov2D", "[", 
+       RowBox[{"\[Psi]sq", "[", 
+        RowBox[{"32", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "4", "]"}], "]"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Mu]", ",", "0", ",", "2"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.674890031746414*^9, 3.674890051522567*^9}, {
+  3.674890464692642*^9, 
+  3.674890488715228*^9}},ExpressionUUID->"8424af1f-0261-435e-94df-\
+9ccdf64f276e"]
+}, Open  ]],
+
+Cell["\<\
+We can compute the maximum squeezing for different number of particles\
+\>", "Text",
+ CellChangeTimes->{{3.6748906078100657`*^9, 
+  3.6748906222738132`*^9}},ExpressionUUID->"8813c602-ac6d-48a8-9acf-\
+2c27e608bf62"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"aux", "=", 
+  RowBox[{"ParallelTable", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"Nspins", ",", 
+      RowBox[{
+       RowBox[{"Quiet", "[", 
+        RowBox[{"FindMinimum", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"MinCov2D", "[", 
+            RowBox[{"\[Psi]sq", "[", 
+             RowBox[{"Nspins", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+           RowBox[{"[", "4", "]"}], "]"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"\[Mu]", ",", "0.3"}], "}"}]}], "]"}], "]"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{"{", 
+     RowBox[{"Nspins", ",", 
+      RowBox[{"{", 
+       RowBox[{"4", ",", "8", ",", "16", ",", "32", ",", "64", ",", "128"}], 
+       "}"}]}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.6748906230484796`*^9, 3.6748906814502854`*^9}, {
+   3.6748938733079243`*^9, 3.674893886347007*^9}, {3.674896076923592*^9, 
+   3.674896077816435*^9}, {3.6748993529223723`*^9, 3.6748993557774835`*^9}, {
+   3.674903626384617*^9, 3.6749036335538363`*^9}, 
+   3.6749071932503324`*^9},ExpressionUUID->"d92abbee-0ca7-4008-a1be-\
+16d4ad8dcfb2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"ListLogLogPlot", "[", 
+  RowBox[{"aux", ",", 
+   RowBox[{"Joined", "\[Rule]", "True"}], ",", 
+   RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+   RowBox[{"FrameLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<N\>\"", ",", 
+      "\"\<\!\(\*SuperscriptBox[\(\[CapitalDelta]S\), \(2\)]\)\>\""}], 
+     "}"}]}], ",", 
+   RowBox[{"BaseStyle", "\[Rule]", 
+    RowBox[{"FontSize", "\[Rule]", "16"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.674899282544647*^9, 
+  3.674899341978675*^9}},ExpressionUUID->"9a2670bc-6704-431d-b6f6-\
+1e1ed9d98f58"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The uncertainty slightly increases but because the value of the total spin \
+increases faster, this results in a total squeezing ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["N", 
+    RowBox[{
+     RowBox[{"-", "3"}], "/", "2"}]], TraditionalForm]],ExpressionUUID->
+  "411930c1-0428-4bc5-a9ca-a53d737561ae"],
+ " as shown in Ueda\[CloseCurlyQuote]s paper:"
+}], "Text",
+ CellChangeTimes->{{3.6748993598168545`*^9, 3.674899406761399*^9}, {
+  3.6749011718980665`*^9, 
+  3.6749011828734493`*^9}},ExpressionUUID->"5b9fdedc-fb4f-4f1a-9a58-\
+b1abda8161b9"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Quiet", "[", "\[IndentingNewLine]", 
+  RowBox[{"Show", "[", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"ListLogLogPlot", "[", 
+     RowBox[{
+      RowBox[{"Map", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"#1", "[", 
+            RowBox[{"[", "1", "]"}], "]"}], ",", 
+           RowBox[{
+            RowBox[{"#1", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "/", 
+            RowBox[{"(", 
+             RowBox[{
+              SuperscriptBox[
+               RowBox[{"#1", "[", 
+                RowBox[{"[", "1", "]"}], "]"}], "2"], "/", "4"}], ")"}]}]}], 
+          "}"}], "&"}], ",", "aux"}], "]"}], ",", 
+      RowBox[{"Joined", "\[Rule]", "True"}], ",", 
+      RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+        "\"\<N\>\"", ",", 
+         "\"\<\!\(\*SuperscriptBox[\(\[CapitalDelta]S\), \
+\(2\)]\)/\!\(\*SuperscriptBox[\(S\), \(2\)]\)\>\""}], "}"}]}], ",", 
+      RowBox[{"BaseStyle", "\[Rule]", 
+       RowBox[{"FontSize", "\[Rule]", "16"}]}]}], "]"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"LogLogPlot", "[", 
+     RowBox[{
+      RowBox[{"1", "/", 
+       SuperscriptBox["N", 
+        RowBox[{"3", "/", "2"}]]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"N", ",", "4", ",", "256"}], "}"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Dashed"}]}], "]"}]}], "]"}], 
+  "\[IndentingNewLine]", "]"}]], "Input",
+ CellChangeTimes->{{3.674899282544647*^9, 3.674899341978675*^9}, {
+  3.6748994121480513`*^9, 3.6748994639134703`*^9}, {3.6749008361463118`*^9, 
+  3.6749008770263066`*^9}, {3.674907177875787*^9, 
+  3.6749071822918653`*^9}},ExpressionUUID->"a379896b-b734-49e0-98e9-\
+168d95be6bd7"]
+}, Open  ]]
+}, Closed]],
+
+Cell[CellGroupData[{
+Cell[TextData[{
+ "Squeezing ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox[
+     SubscriptBox["J", "+"], "2"], "-", 
+    SuperscriptBox[
+     SubscriptBox["J", "-"], "2"]}], TraditionalForm]],ExpressionUUID->
+  "ac802ab7-7edc-416f-a7ef-82fb5e0aab37"],
+ " Hamiltonian"
+}], "Subsection",
+ CellChangeTimes->{{3.674840066875499*^9, 3.6748400727976594`*^9}, {
+  3.674902601777678*^9, 3.6749026291394243`*^9}, {3.6749073662512116`*^9, 
+  3.67490737350559*^9}},ExpressionUUID->"1d96bb4a-d2f7-4b41-9333-\
+91f8209fb8da"],
+
+Cell["We now work with the squeezing Hamiltonian", "Text",
+ CellChangeTimes->{{3.674840074845047*^9, 3.6748400838303604`*^9}, {
+  3.674907383497408*^9, 
+  3.674907384569271*^9}},ExpressionUUID->"d7e8ba6e-f838-477c-8f22-\
+25e408b75115"],
+
+Cell[BoxData[
+ RowBox[{"H", "=", 
+  RowBox[{
+   FractionBox["\[ImaginaryI]\[Chi]", "2"], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     SubsuperscriptBox["J", "+", "2"], "-", 
+     SubsuperscriptBox["J", "-", "2"]}], ")"}]}]}]], "DisplayFormula",
+ CellChangeTimes->{{3.6748400935186205`*^9, 3.674840128913373*^9}, 
+   3.6748415330855694`*^9, {3.674902632674321*^9, 3.6749026432107944`*^9}, {
+   3.674903368466363*^9, 
+   3.674903376386859*^9}},ExpressionUUID->"073052c6-577d-448f-919d-\
+e926f578ca6d"],
+
+Cell[TextData[{
+ "This Hamiltonian squeezes the ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["J", "x"], TraditionalForm]],ExpressionUUID->
+  "c4a3ac86-7aee-4cf2-b506-844ed9c2f2a9"],
+ " observable for an initial state polarized along the Z direction"
+}], "Text",
+ CellChangeTimes->{{3.6748422490479765`*^9, 3.6748422576425753`*^9}, {
+  3.6749026965219173`*^9, 3.674902702937769*^9}, {3.6749032700096436`*^9, 
+  3.674903275722245*^9}, {3.6749073877934513`*^9, 
+  3.674907413273201*^9}},ExpressionUUID->"452101b4-7897-45eb-b47c-\
+45489a19335e"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"\[Psi]sq2", "[", 
+    RowBox[{"Nspins_", ",", "\[Mu]_"}], "]"}], ":=", "\[IndentingNewLine]", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Sp", "=", 
+        RowBox[{"Jplus", "[", "Nspins", "]"}]}], ",", 
+       RowBox[{"Sm", "=", 
+        RowBox[{"Jminus", "[", "Nspins", "]"}]}]}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"H", "=", 
+         RowBox[{
+          FractionBox["\[ImaginaryI]", "2"], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"Sp", ".", "Sp"}], "-", 
+            RowBox[{"Sm", ".", "Sm"}]}], ")"}]}]}], "}"}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"MatrixExp", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"-", "\[ImaginaryI]"}], " ", 
+            RowBox[{"\[Mu]", "/", "4"}]}], ")"}], " ", "H"}], ",", " ", 
+         RowBox[{"\[Psi]css", "[", 
+          RowBox[{"Nspins", ",", "0", ",", "0.0"}], "]"}]}], "]"}]}], "]"}]}],
+     "]"}]}], "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"My\[Psi]sqTAT", "[", 
+   RowBox[{"Nspins_", ",", "r_"}], "]"}], ":=", "\[IndentingNewLine]", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Sp", "=", 
+       RowBox[{"Jplus", "[", "Nspins", "]"}]}], ",", 
+      RowBox[{"Sm", "=", 
+       RowBox[{"Jminus", "[", "Nspins", "]"}]}]}], "}"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"H", "=", 
+        RowBox[{
+         RowBox[{"-", 
+          FractionBox["\[ImaginaryI]", "2"]}], "r", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"Sp", ".", "Sp"}], "-", 
+           RowBox[{"Sm", ".", "Sm"}]}], ")"}]}]}], "}"}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"MatrixExp", "[", 
+       RowBox[{
+        RowBox[{"I", "*", " ", "H"}], ",", " ", 
+        RowBox[{"\[Psi]css", "[", 
+         RowBox[{"Nspins", ",", "0", ",", "0.0"}], "]"}]}], "]"}]}], "]"}]}], 
+   "]"}]}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.6748402450987854`*^9, 3.6748402491464524`*^9}, {
+   3.6748403856894073`*^9, 3.674840458337769*^9}, {3.6748405013111057`*^9, 
+   3.674840508561894*^9}, {3.674841517193131*^9, 3.674841529303856*^9}, {
+   3.6748415831530523`*^9, 3.6748415928806167`*^9}, {3.6748420868176036`*^9, 
+   3.6748420889272113`*^9}, {3.674902650809761*^9, 3.67490267860231*^9}, {
+   3.674902722203499*^9, 3.6749027373710995`*^9}, {3.6749027953390164`*^9, 
+   3.6749028589793453`*^9}, {3.674903205827663*^9, 3.6749032060747156`*^9}, {
+   3.674903348523514*^9, 3.6749033624105587`*^9}, 3.674903448155449*^9, {
+   3.9271911737661667`*^9, 3.927191231638481*^9}, {3.927254164798027*^9, 
+   3.927254166856969*^9}},ExpressionUUID->"920a4dba-5ef3-4f30-b6ae-\
+87c6b754d8e2"],
+
+Cell[CellGroupData[{
+Cell["Check periodicity for J=1", "Subsubsection",
+ CellChangeTimes->{{3.927254221557599*^9, 
+  3.927254227508552*^9}},ExpressionUUID->"db093d98-427b-49e5-a96e-\
+0e4fe8fab877"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"hTAT", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "I"}], "/", "2"}], "*", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Jplus", "[", "2", "]"}], ".", 
+       RowBox[{"Jplus", "[", "2", "]"}]}], "-", 
+      RowBox[{
+       RowBox[{"Jminus", "[", "2", "]"}], ".", 
+       RowBox[{"Jminus", "[", "2", "]"}]}]}], ")"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"sTAT", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"MatrixExp", "[", 
+      RowBox[{"I", "*", "r", "*", "hTAT"}], "]"}], "//", "FullSimplify"}], "//",
+     "Chop"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"sTAT", "//", "MatrixForm"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"sTAT", "/.", 
+    RowBox[{"r", "->", "0"}]}], "//", "Chop"}], "//", 
+  "MatrixForm"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"sTAT", "/.", 
+    RowBox[{"r", "->", "Pi"}]}], "//", "Chop"}], "//", 
+  "MatrixForm"}]}], "Input",
+ CellChangeTimes->{{3.927207303151998*^9, 3.9272073715903683`*^9}, {
+  3.9272074478376226`*^9, 3.927207448159746*^9}, {3.9272109278268967`*^9, 
+  3.927210936349011*^9}, {3.927254270045588*^9, 3.9272543143623333`*^9}, {
+  3.927254376911859*^9, 3.9272544026627197`*^9}, {3.927254446919393*^9, 
+  3.927254451616037*^9}},
+ CellLabel->
+  "In[514]:=",ExpressionUUID->"e58c7261-2b6e-48d9-8a13-31a1a6b5bef2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"Series", "[", 
+    RowBox[{
+     RowBox[{"Exp", "[", 
+      RowBox[{"I", "*", "r", "*", "Op"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"r", ",", "0", ",", "4"}], "}"}]}], "]"}], "//", "Normal"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"test", "=", 
+  RowBox[{"%", "/.", 
+   RowBox[{"{", 
+    RowBox[{
+     SuperscriptBox["Op", "x_"], "->", 
+     RowBox[{"MatrixPower", "[", 
+      RowBox[{"Op", ",", "x"}], "]"}]}], "}"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"test", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"test", "/.", 
+      RowBox[{"Op", "->", "hTAT"}]}], "//", "Normal"}], "//", "Chop"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"test", "//", "MatrixForm"}]}], "Input",
+ CellChangeTimes->{{3.9272543034878187`*^9, 3.927254368314844*^9}, {
+  3.927254463463614*^9, 3.927254495255864*^9}, {3.9272545745932217`*^9, 
+  3.927254673223715*^9}, {3.927254720219769*^9, 3.927254721177259*^9}, {
+  3.927255211337605*^9, 3.9272552293668413`*^9}},
+ CellLabel->
+  "In[519]:=",ExpressionUUID->"2b5a4e57-4854-4131-b7f1-26350aa4a8a9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData["0.0416666666666667"], "Input",
+ CellChangeTimes->{{3.927255265269197*^9, 3.927255293447863*^9}},
+ CellLabel->
+  "In[527]:=",ExpressionUUID->"38ca4745-b756-46a5-a8e4-be97e241f918"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Series", "[", 
+   RowBox[{
+    RowBox[{"a1", "+", 
+     RowBox[{"a2", "*", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"a", "*", "r"}], "]"}]}]}], ",", 
+    RowBox[{"{", 
+     RowBox[{"r", ",", "0", ",", "4"}], "}"}]}], "]"}], "//", 
+  "Normal"}]], "Input",
+ CellChangeTimes->{{3.9272544978497*^9, 3.927254534416819*^9}, {
+   3.927254686208612*^9, 3.9272547280922117`*^9}, 3.927255136053151*^9},
+ CellLabel->
+  "In[500]:=",ExpressionUUID->"154e3f4f-1a26-491c-b165-1b332ac3f097"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"a1", "+", "a2"}], "==", "1"}], ",", 
+     RowBox[{
+      RowBox[{
+       FractionBox["1", "2"], " ", 
+       SuperscriptBox["a", "2"], " ", "a2"}], "==", 
+      RowBox[{"1", "/", "2"}]}], ",", 
+     RowBox[{
+      RowBox[{
+       FractionBox["1", "24"], " ", 
+       SuperscriptBox["a", "4"], " ", "a2"}], "==", "0.0416666666666667`"}]}],
+     "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"a1", ",", "a2", ",", "a"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.927255187283073*^9, 3.927255187592346*^9}, {
+   3.927255234975425*^9, 3.927255260053397*^9}, 3.927255296932549*^9},
+ CellLabel->
+  "In[528]:=",ExpressionUUID->"1cad62c2-7fa5-414a-8c19-b925473d5add"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"n", "=", "4"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"-", "I"}], "*", 
+     RowBox[{"k", "/", "n"}], "*", "2", "*", "Pi"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", "0", ",", 
+     RowBox[{"n", "-", "1"}]}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.9274341190947723`*^9, 3.927434119440641*^9}, {
+  3.927434161167663*^9, 3.927434222356176*^9}, {3.927434313611416*^9, 
+  3.927434344549518*^9}, {3.927434380301694*^9, 3.927434388662067*^9}},
+ CellLabel->
+  "In[571]:=",ExpressionUUID->"9cf591a8-9887-4e9c-bf4a-83017c63715f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Exp", "[", 
+  RowBox[{
+   RowBox[{"-", "I"}], "*", "Pi"}], "]"}]], "Input",
+ CellChangeTimes->{{3.927434297157469*^9, 3.9274343007759542`*^9}},
+ CellLabel->
+  "In[560]:=",ExpressionUUID->"19a814dd-1670-4267-934d-a187473ac7da"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["Check periodicity for J=2", "Subsubsection",
+ CellChangeTimes->{{3.927254221557599*^9, 
+  3.927254237244772*^9}},ExpressionUUID->"4cc9c718-4b26-4659-b7eb-\
+bdc806caf58b"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Plot", "[", " ", 
+  RowBox[{
+   RowBox[{"Cos", "[", 
+    RowBox[{"2", "*", 
+     RowBox[{"Sqrt", "[", "3", "]"}], " ", 
+     RowBox[{"r", "/", 
+      RowBox[{"Sqrt", "[", "3", "]"}]}], "*", "Pi"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"r", ",", "0", ",", "1"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.92725542147612*^9, 3.9272554252721243`*^9}, {
+  3.927255455724037*^9, 3.9272554920007*^9}, {3.9272555504863253`*^9, 
+  3.927255574055587*^9}},
+ CellLabel->
+  "In[557]:=",ExpressionUUID->"3c47a40f-0f93-4e43-bf94-89faf5f2b450"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Cos", "[", "x", "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", "0", ",", 
+     RowBox[{"2", "*", "Pi"}]}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.927255532434877*^9, 3.927255539722479*^9}},
+ CellLabel->
+  "In[554]:=",ExpressionUUID->"bcfbda6a-7327-4124-86d4-0616dba10d6f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"hTAT", "=", 
+   RowBox[{
+    RowBox[{"I", "/", "2"}], "*", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Jplus", "[", "4", "]"}], ".", 
+       RowBox[{"Jplus", "[", "4", "]"}]}], "-", 
+      RowBox[{
+       RowBox[{"Jminus", "[", "4", "]"}], ".", 
+       RowBox[{"Jminus", "[", "4", "]"}]}]}], ")"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"sTAT", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"MatrixExp", "[", 
+      RowBox[{"I", "*", "r", "*", "hTAT"}], "]"}], "//", "FullSimplify"}], "//",
+     "Chop"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"sTAT", "//", "MatrixForm"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"sTAT", "/.", 
+    RowBox[{"r", "->", "0"}]}], "//", "Chop"}], "//", 
+  "MatrixForm"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"sTAT", "/.", 
+    RowBox[{"r", "->", 
+     RowBox[{"Pi", "/", 
+      RowBox[{"(", 
+       RowBox[{"Sqrt", "[", "3", "]"}], ")"}]}]}]}], "//", "Chop"}], "//", 
+  "MatrixForm"}]}], "Input",
+ CellChangeTimes->{{3.927191293580158*^9, 3.927191386278048*^9}, {
+   3.927206862161509*^9, 3.927206866182761*^9}, {3.927206985648718*^9, 
+   3.927207005206918*^9}, {3.9272070363887663`*^9, 3.927207046483457*^9}, {
+   3.927207338636108*^9, 3.927207341853191*^9}, {3.9272074514243193`*^9, 
+   3.9272074564020452`*^9}, {3.927207613093295*^9, 3.92720762562178*^9}, 
+   3.927210840471801*^9, {3.92721087441621*^9, 3.927210914641581*^9}, 
+   3.927210953084222*^9, {3.92725429196285*^9, 3.927254294828903*^9}, {
+   3.927254412879757*^9, 3.927254431992484*^9}, {3.9272547824133263`*^9, 
+   3.927254802645617*^9}, {3.927255382378128*^9, 3.92725539764435*^9}},
+ CellLabel->
+  "In[544]:=",ExpressionUUID->"90e6477d-916c-41e2-8b5a-349995c5b6ab"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"Series", "[", 
+    RowBox[{
+     RowBox[{"Exp", "[", 
+      RowBox[{"I", "*", "r", "*", "Op"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"r", ",", "0", ",", "4"}], "}"}]}], "]"}], "//", "Normal"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"test", "=", 
+  RowBox[{"%", "/.", 
+   RowBox[{"{", 
+    RowBox[{
+     SuperscriptBox["Op", "x_"], "->", 
+     RowBox[{"MatrixPower", "[", 
+      RowBox[{"Op", ",", "x"}], "]"}]}], "}"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"test", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"test", "/.", 
+      RowBox[{"Op", "->", "hTAT"}]}], "//", "Normal"}], "//", "Chop"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"test", "//", "MatrixForm"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Series", "[", 
+   RowBox[{
+    RowBox[{"a1", "+", 
+     RowBox[{"a2", "*", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"a", "*", "r"}], "]"}]}]}], ",", 
+    RowBox[{"{", 
+     RowBox[{"r", ",", "0", ",", "4"}], "}"}]}], "]"}], "//", 
+  "Normal"}]}], "Input",
+ CellChangeTimes->{{3.927254823747554*^9, 3.927254824290699*^9}, {
+  3.9272549177824783`*^9, 3.927254920186789*^9}, {3.9272550287511997`*^9, 
+  3.9272550326193542`*^9}},
+ CellLabel->
+  "In[494]:=",ExpressionUUID->"c846774c-84c4-4758-a217-8693ca7b393e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Solve", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"a1", "+", "a2"}], "==", "1"}], ",", 
+     RowBox[{
+      RowBox[{
+       FractionBox["1", "2"], " ", 
+       SuperscriptBox["a", "2"], " ", "a2"}], "==", "3"}], ",", 
+     RowBox[{
+      RowBox[{
+       FractionBox["1", "24"], " ", 
+       SuperscriptBox["a", "4"], " ", "a2"}], "==", "3"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"a1", ",", "a2", ",", "a"}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.927255079547838*^9, 3.9272551174737577`*^9}},
+ CellLabel->
+  "In[499]:=",ExpressionUUID->"841dad2b-5767-481e-8277-b7dab0d8a006"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["Plot the QPD", "Subsubsection",
+ CellChangeTimes->{{3.927254221557599*^9, 
+  3.927254251751337*^9}},ExpressionUUID->"cabfaca2-822a-4258-81d6-\
+ecfa59f58510"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"PlotCSSFlat", "[", 
+    RowBox[{"My\[Psi]sqTAT", "[", 
+     RowBox[{"2", ",", "x"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"x", ",", "0"}], "}"}], ",", "0", ",", "Pi", ",", "0.01"}], 
+    "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.927190883193347*^9, 3.927190892945119*^9}, {
+   3.927190933533298*^9, 3.927190946851079*^9}, {3.9271910118244123`*^9, 
+   3.927191029917548*^9}, {3.927191236810789*^9, 3.927191271156452*^9}, {
+   3.927191412357583*^9, 3.927191416186616*^9}, 3.927206784671006*^9, {
+   3.92720682932307*^9, 3.927206831128127*^9}, {3.9272069531505737`*^9, 
+   3.9272069608238487`*^9}, 3.927207630218616*^9, 3.9272083764181213`*^9},
+ CellLabel->
+  "In[311]:=",ExpressionUUID->"2d7e9cc3-1219-4340-a5d1-16c381292b54"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"PlotCSSFlat", "[", 
+  RowBox[{"\[Psi]sq2", "[", 
+   RowBox[{"3", ",", "2"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.9271900900045013`*^9, 3.92719009704391*^9}, 
+   3.927190198249906*^9, {3.927190241190013*^9, 3.927190253426219*^9}, 
+   3.927190757723135*^9, {3.92719087276324*^9, 3.927190877281534*^9}},
+ CellLabel->"In[90]:=",ExpressionUUID->"82fa5089-930b-40db-b596-88a1f402e862"]
+}, Open  ]]
+}, Closed]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["More stuff", "Subsection",
+ CellChangeTimes->{{3.9272541984431887`*^9, 
+  3.927254199956592*^9}},ExpressionUUID->"b3e48e9d-b0f0-415c-ab0a-\
+2f946cc8d2f8"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Quiet", "[", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"PlotCSS", "[", 
+     RowBox[{"\[Psi]sq2", "[", 
+      RowBox[{"2", ",", "0.0"}], "]"}], "]"}], ",", 
+    RowBox[{"PlotCSS", "[", 
+     RowBox[{"\[Psi]sq2", "[", 
+      RowBox[{"2", ",", "0.203"}], "]"}], "]"}], ",", 
+    RowBox[{"PlotCSS", "[", 
+     RowBox[{"\[Psi]sq2", "[", 
+      RowBox[{"2", ",", "10"}], "]"}], "]"}]}], "}"}], "]"}]], "Input",
+ CellChangeTimes->{{3.9271894371272593`*^9, 3.9271894539458723`*^9}, {
+  3.9271896259044867`*^9, 3.9271896264236603`*^9}},
+ CellLabel->"In[35]:=",ExpressionUUID->"6b627804-a818-442b-9421-4b90dfeacd05"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Quiet", "[", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"PlotCSS", "[", 
+     RowBox[{"\[Psi]sq2", "[", 
+      RowBox[{"40", ",", "0.0"}], "]"}], "]"}], ",", 
+    RowBox[{"PlotCSS", "[", 
+     RowBox[{"\[Psi]sq2", "[", 
+      RowBox[{"40", ",", "0.203"}], "]"}], "]"}], ",", 
+    RowBox[{"PlotCSS", "[", 
+     RowBox[{"\[Psi]sq2", "[", 
+      RowBox[{"40", ",", "0.248"}], "]"}], "]"}]}], "}"}], "]"}]], "Input",
+ CellChangeTimes->{{3.6748389682713213`*^9, 3.674838985132823*^9}, {
+   3.674839514587803*^9, 3.6748395259013567`*^9}, 3.674839561654872*^9, {
+   3.6748396534305267`*^9, 3.6748396541806593`*^9}, {3.674839758129243*^9, 
+   3.6748397660987954`*^9}, {3.674840474292297*^9, 3.6748404897626905`*^9}, {
+   3.674842023685564*^9, 3.674842073050495*^9}, {3.6748421088823633`*^9, 
+   3.674842109523138*^9}, {3.6748421433236265`*^9, 3.674842143636221*^9}, {
+   3.6748422605645056`*^9, 3.6748422807229123`*^9}, {3.674842320180239*^9, 
+   3.674842324883831*^9}, {3.6749027057372217`*^9, 3.6749027090974655`*^9}, {
+   3.674903172363818*^9, 3.6749031756900005`*^9}},
+ CellLabel->"In[30]:=",ExpressionUUID->"3bfdd223-3941-4442-83e0-3006164c5a4f"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Note that now we can use ordinary variances as there is no \
+\[OpenCurlyDoubleQuote]rotation\[CloseCurlyDoubleQuote]. The optimally \
+squeezed direction is ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["S", "x"], TraditionalForm]],ExpressionUUID->
+  "a13f24eb-d334-4d34-91d0-2b98454e9d1d"]
+}], "Text",
+ CellChangeTimes->{{3.674890537009415*^9, 3.6748905428097687`*^9}, {
+  3.6749035104014854`*^9, 3.674903524905892*^9}, {3.6749074261774974`*^9, 
+  3.674907435738925*^9}},ExpressionUUID->"63ca74fb-ec7a-42ab-b52c-\
+0a9583f380aa"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Var", "[", 
+       RowBox[{"\[Psi]sq2", "[", 
+        RowBox[{"30", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "4", "]"}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"Var", "[", 
+       RowBox[{"\[Psi]sq2", "[", 
+        RowBox[{"30", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "5", "]"}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"Var", "[", 
+       RowBox[{"\[Psi]sq2", "[", 
+        RowBox[{"30", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+      RowBox[{"[", "6", "]"}], "]"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Mu]", ",", "0", ",", "0.5"}], "}"}], ",", 
+   RowBox[{"PlotLegends", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<\!\(\*SuperscriptBox[SubscriptBox[\(\[CapitalDelta]S\), \(x\)], \(2\
+\)]\)\>\"", ",", 
+      "\"\<\!\(\*SuperscriptBox[SubscriptBox[\(\[CapitalDelta]S\), \(y\)], \
+\(2\)]\)\>\"", ",", 
+      "\"\<\!\(\*SuperscriptBox[SubscriptBox[\(\[CapitalDelta]S\), \(z\)], \
+\(2\)]\)\>\""}], "}"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.6748425880271173`*^9, 3.6748426663014393`*^9}, {
+  3.674842810356881*^9, 3.674842923947096*^9}, {3.6749034733702087`*^9, 
+  3.674903503059491*^9}},ExpressionUUID->"15f0176b-8702-4699-8590-\
+0ef12aac036e"]
+}, Open  ]],
+
+Cell["\<\
+We can compute the maximum squeezing for different number of particles\
+\>", "Text",
+ CellChangeTimes->{{3.6748906078100657`*^9, 
+  3.6748906222738132`*^9}},ExpressionUUID->"7db7afc1-0643-46f2-a1ac-\
+448a1c75d9bf"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"aux", "=", 
+  RowBox[{"ParallelTable", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"Nspins", ",", 
+      RowBox[{
+       RowBox[{"Quiet", "[", 
+        RowBox[{"FindMinimum", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"Var", "[", 
+              RowBox[{"\[Psi]sq2", "[", 
+               RowBox[{"Nspins", ",", "\[Mu]"}], "]"}], "]"}], "[", 
+             RowBox[{"[", "4", "]"}], "]"}], ",", 
+            RowBox[{"0", "\[LessEqual]", "\[Mu]", "\[LessEqual]", "0.5"}]}], 
+           "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"\[Mu]", ",", "0.3"}], "}"}]}], "]"}], "]"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}]}], "}"}], ",", "\[IndentingNewLine]", 
+    RowBox[{"{", 
+     RowBox[{"Nspins", ",", 
+      RowBox[{"{", 
+       RowBox[{"4", ",", "8", ",", "16", ",", "32", ",", "64", ",", "128"}], 
+       "}"}]}], "}"}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.6748906230484796`*^9, 3.6748906814502854`*^9}, {
+   3.6748938733079243`*^9, 3.674893886347007*^9}, {3.674896076923592*^9, 
+   3.674896077816435*^9}, {3.6748993529223723`*^9, 3.6748993557774835`*^9}, {
+   3.6749035404098525`*^9, 3.6749035978429365`*^9}, {3.674905097934226*^9, 
+   3.6749051104348593`*^9}, 
+   3.6749067068908277`*^9},ExpressionUUID->"776be6f6-440e-4e7f-9e06-\
+fe1dccb736c7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"ListLogLogPlot", "[", 
+  RowBox[{"aux", ",", 
+   RowBox[{"Joined", "\[Rule]", "True"}], ",", 
+   RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+   RowBox[{"FrameLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<N\>\"", ",", 
+      "\"\<\!\(\*SuperscriptBox[\(\[CapitalDelta]S\), \(2\)]\)\>\""}], 
+     "}"}]}], ",", 
+   RowBox[{"BaseStyle", "\[Rule]", 
+    RowBox[{"FontSize", "\[Rule]", "16"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.674899282544647*^9, 
+  3.674899341978675*^9}},ExpressionUUID->"f119e3e9-f7e8-4e2d-850f-\
+3865559ef1dc"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The uncertainty tends towards 1/2, so that when we take into account the \
+size of the spin, squeezing decreases as  ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"1", "/", 
+    SuperscriptBox["N", "2"]}], TraditionalForm]],ExpressionUUID->
+  "098c890f-9f21-4f13-8b0a-9769b64c4c2d"]
+}], "Text",
+ CellChangeTimes->{{3.6748993598168545`*^9, 3.674899406761399*^9}, {
+  3.6749011718980665`*^9, 3.6749011828734493`*^9}, {3.674906721417791*^9, 
+  3.6749067464034142`*^9}},ExpressionUUID->"76d07411-b41a-4e8b-889a-\
+66ff7dc24fdf"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"Quiet", "[", "\[IndentingNewLine]", 
+  RowBox[{"Show", "[", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"ListLogLogPlot", "[", 
+     RowBox[{
+      RowBox[{"Map", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"#1", "[", 
+            RowBox[{"[", "1", "]"}], "]"}], ",", 
+           RowBox[{
+            RowBox[{"#1", "[", 
+             RowBox[{"[", "2", "]"}], "]"}], "/", 
+            RowBox[{"(", 
+             RowBox[{
+              SuperscriptBox[
+               RowBox[{"#1", "[", 
+                RowBox[{"[", "1", "]"}], "]"}], "2"], "/", "4"}], ")"}]}]}], 
+          "}"}], "&"}], ",", "aux"}], "]"}], ",", 
+      RowBox[{"Joined", "\[Rule]", "True"}], ",", 
+      RowBox[{"Frame", "\[Rule]", "True"}], ",", 
+      RowBox[{"FrameLabel", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{
+        "\"\<N\>\"", ",", 
+         "\"\<\!\(\*SuperscriptBox[\(\[CapitalDelta]S\), \
+\(2\)]\)/\!\(\*SuperscriptBox[\(S\), \(2\)]\)\>\""}], "}"}]}], ",", 
+      RowBox[{"BaseStyle", "\[Rule]", 
+       RowBox[{"FontSize", "\[Rule]", "16"}]}]}], "]"}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"LogLogPlot", "[", 
+     RowBox[{
+      RowBox[{"1", "/", 
+       SuperscriptBox["N", "2"]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"N", ",", "4", ",", "256"}], "}"}], ",", 
+      RowBox[{"PlotStyle", "\[Rule]", "Dashed"}]}], "]"}]}], "]"}], 
+  "\[IndentingNewLine]", "]"}]], "Input",
+ CellChangeTimes->{{3.674899282544647*^9, 3.674899341978675*^9}, {
+  3.6748994121480513`*^9, 3.6748994639134703`*^9}, {3.6749008361463118`*^9, 
+  3.6749008770263066`*^9}, {3.6749066264183784`*^9, 3.674906627409689*^9}, {
+  3.6749071145868015`*^9, 
+  3.6749071430113735`*^9}},ExpressionUUID->"1081905e-207b-40fe-84d6-\
+f21b081d7df5"]
+}, Open  ]]
+}, Closed]]
+}, Open  ]]
+},
+Evaluator->"Local2",
+WindowSize->{1437., 745.5},
+WindowMargins->{{0, Automatic}, {Automatic, 21}},
+CellContext->Notebook,
+FrontEndVersion->"13.2 for Linux x86 (64-bit) (January 31, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"ba04b028-eabe-438d-841c-c5d4e871040e"
+]

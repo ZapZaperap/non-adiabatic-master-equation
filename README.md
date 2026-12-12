@@ -5,6 +5,7 @@ Research code for driven open quantum systems, including driven harmonic oscilla
 - `python/tools/` contains the bath-correlation, driven-system, and master-equation helpers.
 - `python/driven_tls/`, `python/squeezing/`, and `python/tian/` contain the reviewed analysis notebooks and the Tian cumulant code.
 - `python/driven_ho.ipynb` covers the driven harmonic oscillator.
+- `mathematica/` contains symbolic derivations for driven systems and spin squeezing. Generated cells were stripped from the notebook sources.
 
 Use the same Python environment as the companion `jtools` package. The notebooks use NumPy, SciPy, QuTiP, Matplotlib, and NLopt for selected optimization examples. The Tian cumulant source also requires Julia.
 

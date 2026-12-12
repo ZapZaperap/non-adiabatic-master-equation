@@ -1,0 +1,324 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "depress", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"depress", "[", "poly_", "]"}], ":=", 
+   RowBox[{"depress", "[", 
+    RowBox[{"poly", ",", 
+     RowBox[{"First", "@", 
+      RowBox[{"Variables", "[", "poly", "]"}]}]}], "]"}]}], 
+  "\n"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"depress", "[", 
+    RowBox[{"poly_", ",", "x_"}], "]"}], "/;", 
+   RowBox[{"PolynomialQ", "[", 
+    RowBox[{"poly", ",", "x"}], "]"}]}], ":=", 
+  RowBox[{"Module", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"n", "=", 
+       RowBox[{"Exponent", "[", 
+        RowBox[{"poly", ",", "x"}], "]"}]}], ",", "x0"}], "}"}], ",", 
+    RowBox[{
+     RowBox[{"x0", "=", 
+      RowBox[{
+       RowBox[{"-", 
+        RowBox[{"Coefficient", "[", 
+         RowBox[{"poly", ",", "x", ",", 
+          RowBox[{"n", "-", "1"}]}], "]"}]}], "/", 
+       RowBox[{"(", 
+        RowBox[{"n", " ", 
+         RowBox[{"Coefficient", "[", 
+          RowBox[{"poly", ",", "x", ",", "n"}], "]"}]}], ")"}]}]}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"Normal", "[", 
+      RowBox[{"Series", "[", 
+       RowBox[{"poly", ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", "x0", ",", "n"}], "}"}]}], "]"}], "]"}]}]}], 
+   "]"}]}]}], "Input",
+ CellChangeTimes->{{3.8883826530598783`*^9, 3.888382653577258*^9}, {
+  3.8883828922728024`*^9, 3.8883828993542223`*^9}},
+ CellLabel->
+  "In[122]:=",ExpressionUUID->"4a12d373-ddda-4ea3-940f-85bbfef6595f"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"filter", "=", 
+   RowBox[{
+    RowBox[{"Sin", "[", 
+     RowBox[{"\[Omega]", "*", 
+      RowBox[{"t", "/", "2"}]}], "]"}], "/", 
+    RowBox[{"(", 
+     RowBox[{"\[Omega]", "*", 
+      RowBox[{"t", "/", "2"}]}], ")"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"gauss", "=", 
+   RowBox[{"PDF", "[", 
+    RowBox[{
+     RowBox[{"NormalDistribution", "[", 
+      RowBox[{"tc", ",", "\[Sigma]"}], "]"}], ",", "t"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"integrand", "=", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"filter", "*", "gauss"}], "//", "TrigToExp"}], "//", 
+   "Expand"}]}]}], "Input",
+ CellChangeTimes->{{3.888382648803342*^9, 3.888382747200955*^9}},
+ CellLabel->
+  "In[125]:=",ExpressionUUID->"afc2d2d8-407a-4b4c-92c0-482c447b0ea0"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"depress", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"-", 
+     FractionBox[
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"t", "-", "tc"}], ")"}], "2"], 
+      RowBox[{"2", " ", 
+       SuperscriptBox["\[Sigma]", "2"]}]]}], "-", 
+    FractionBox[
+     RowBox[{"\[ImaginaryI]", " ", "t", " ", "\[Omega]"}], "2"]}], ",", "t"}],
+   "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Mu]1", "=", 
+   RowBox[{
+    RowBox[{"-", 
+     SuperscriptBox["\[Sigma]", "2"]}], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox["tc", 
+        SuperscriptBox["\[Sigma]", "2"]]}], "+", 
+      FractionBox[
+       RowBox[{"\[ImaginaryI]", " ", "\[Omega]"}], "2"]}], ")"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"add1", "=", 
+    RowBox[{
+     FractionBox["1", "8"], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "4"}], " ", "\[ImaginaryI]", " ", "tc", " ", 
+        "\[Omega]"}], "-", 
+       RowBox[{
+        SuperscriptBox["\[Sigma]", "2"], " ", 
+        SuperscriptBox["\[Omega]", "2"]}]}], ")"}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"depress", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"-", 
+     FractionBox[
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"t", "-", "tc"}], ")"}], "2"], 
+      RowBox[{"2", " ", 
+       SuperscriptBox["\[Sigma]", "2"]}]]}], "+", 
+    FractionBox[
+     RowBox[{"\[ImaginaryI]", " ", "t", " ", "\[Omega]"}], "2"]}], ",", "t"}],
+   "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Mu]2", "=", 
+   RowBox[{
+    RowBox[{"-", 
+     SuperscriptBox["\[Sigma]", "2"]}], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox["tc", 
+        SuperscriptBox["\[Sigma]", "2"]]}], "-", 
+      FractionBox[
+       RowBox[{"\[ImaginaryI]", " ", "\[Omega]"}], "2"]}], ")"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"add2", "=", 
+   RowBox[{
+    FractionBox["1", "8"], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"4", " ", "\[ImaginaryI]", " ", "tc", " ", "\[Omega]"}], "-", 
+      RowBox[{
+       SuperscriptBox["\[Sigma]", "2"], " ", 
+       SuperscriptBox["\[Omega]", "2"]}]}], ")"}]}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.888382873841113*^9, 3.888382877586445*^9}, {
+  3.8883829076110153`*^9, 3.888382911913124*^9}, {3.888382943138002*^9, 
+  3.888383002928792*^9}},
+ CellLabel->
+  "In[138]:=",ExpressionUUID->"218dd0bc-e39d-4814-8c02-b420de0ef36b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"mgf", "=", 
+   RowBox[{"MomentGeneratingFunction", "[", 
+    RowBox[{
+     RowBox[{"NormalDistribution", "[", 
+      RowBox[{"\[Mu]", ",", "\[Sigma]"}], "]"}], ",", "t"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"firstMoment", "=", 
+   RowBox[{
+    RowBox[{"Integrate", "[", 
+     RowBox[{"mgf", ",", "t"}], "]"}], "/.", 
+    RowBox[{"t", "->", "0"}]}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"filterAveraged", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{
+      FractionBox[
+       RowBox[{"\[ImaginaryI]", " "}], 
+       RowBox[{" ", "\[Omega]"}]], "*", 
+      RowBox[{"Exp", "[", "add1", "]"}], "*", 
+      RowBox[{"(", 
+       RowBox[{"firstMoment", "/.", 
+        RowBox[{"\[Mu]", "->", "\[Mu]1"}]}], ")"}]}], "-", 
+     RowBox[{
+      FractionBox["\[ImaginaryI]", 
+       RowBox[{" ", "\[Omega]"}]], "*", 
+      RowBox[{"Exp", "[", "add2", "]"}], "*", 
+      RowBox[{"(", 
+       RowBox[{"firstMoment", "/.", 
+        RowBox[{"\[Mu]", "->", "\[Mu]2"}]}], ")"}]}]}], "]"}]}], 
+  ";"}]}], "Input",
+ CellChangeTimes->{{3.888382541267373*^9, 3.888382571665657*^9}, {
+  3.8883830408961143`*^9, 3.88838319144771*^9}, {3.888383223363967*^9, 
+  3.888383241290574*^9}, {3.888383376337617*^9, 3.888383392886635*^9}},
+ CellLabel->
+  "In[192]:=",ExpressionUUID->"a0a1e716-c788-4f3a-97a0-2fe690651776"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData["filterAveraged"], "Input",
+ CellChangeTimes->{{3.8883833960791883`*^9, 3.888383397527535*^9}},
+ CellLabel->
+  "In[231]:=",ExpressionUUID->"726796e2-b579-4e82-97b1-f8707a83ffd9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"kwargs", "=", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"tc", "->", "10"}], ",", 
+    RowBox[{"\[Sigma]", "->", "5"}]}], "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"test", "/.", "kwargs"}], ",", 
+     RowBox[{
+      RowBox[{"filter", "/.", 
+       RowBox[{"t", "->", "tc"}]}], "/.", "kwargs"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Omega]", ",", 
+     RowBox[{"-", "10"}], ",", "10"}], "}"}], ",", 
+   RowBox[{"PlotRange", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"Automatic", ",", "All"}], "}"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.888383268600586*^9, 3.88838337127039*^9}, {
+  3.8883834227845707`*^9, 3.8883834797430277`*^9}, {3.888383669102597*^9, 
+  3.888383699021061*^9}},
+ CellLabel->
+  "In[225]:=",ExpressionUUID->"4f184aea-182f-4fee-8053-fa561259dc89"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"filterAveraged", "/.", "kwargs"}], "/.", 
+   RowBox[{"\[Omega]", "->", "1"}]}], "//", "N"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    FractionBox[
+     RowBox[{"\[Sigma]", " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"-", 
+         FractionBox["tc", 
+          SuperscriptBox["\[Sigma]", "2"]]}], "-", 
+        FractionBox[
+         RowBox[{"\[ImaginaryI]", " ", "\[Omega]"}], "2"]}], ")"}]}], 
+     SqrtBox["2"]], "/.", "kwargs"}], "/.", 
+   RowBox[{"\[Omega]", "->", "1"}]}], "//", "N"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    FractionBox[
+     RowBox[{"\[Sigma]", " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"-", 
+         FractionBox["tc", 
+          SuperscriptBox["\[Sigma]", "2"]]}], "+", 
+        FractionBox[
+         RowBox[{"\[ImaginaryI]", " ", "\[Omega]"}], "2"]}], ")"}]}], 
+     SqrtBox["2"]], "/.", "kwargs"}], "/.", 
+   RowBox[{"\[Omega]", "->", "1"}]}], "//", "N"}]}], "Input",
+ CellChangeTimes->{{3.888384132889544*^9, 3.888384182921598*^9}, {
+  3.8883842627946978`*^9, 3.888384284162367*^9}},
+ CellLabel->
+  "In[236]:=",ExpressionUUID->"2b864c6f-5a55-4f03-935c-33b1e4dd2d4f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Erfi", "[", 
+     FractionBox[
+      RowBox[{"\[Sigma]", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", 
+          FractionBox["tc", 
+           SuperscriptBox["\[Sigma]", "2"]]}], "-", 
+         FractionBox[
+          RowBox[{"\[ImaginaryI]", " ", "\[Omega]"}], "2"]}], ")"}]}], 
+      SqrtBox["2"]], "]"}], "/.", "kwargs"}], "/.", 
+   RowBox[{"\[Omega]", "->", "1"}]}], "//", "N"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"Erfi", "[", 
+     FractionBox[
+      RowBox[{"\[Sigma]", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", 
+          FractionBox["tc", 
+           SuperscriptBox["\[Sigma]", "2"]]}], "+", 
+         FractionBox[
+          RowBox[{"\[ImaginaryI]", " ", "\[Omega]"}], "2"]}], ")"}]}], 
+      SqrtBox["2"]], "]"}], "/.", "kwargs"}], "/.", 
+   RowBox[{"\[Omega]", "->", "1"}]}], "//", "N"}]}], "Input",
+ CellChangeTimes->{{3.8883842887861643`*^9, 3.888384315273038*^9}},
+ CellLabel->
+  "In[241]:=",ExpressionUUID->"105b49f9-5bce-43f3-9e45-a2cc21cc1ed4"]
+}, Open  ]]
+},
+WindowSize->{957., 1050.75},
+WindowMargins->{{Automatic, -958.5}, {Automatic, 13.5}},
+FrontEndVersion->"13.0 for Linux x86 (64-bit) (December 2, 2021)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"eb8280a3-a60a-403e-815c-1e7d3b7568d5"
+]

@@ -1,0 +1,1643 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"sx", ",", "sy", ",", "sz", ",", "s0"}], "}"}], "=", 
+    RowBox[{"PauliMatrix", "/@", 
+     RowBox[{"Range", "[", "4", "]"}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"uy", "=", 
+   RowBox[{"MatrixExp", "[", 
+    RowBox[{
+     RowBox[{"-", "I"}], "*", 
+     RowBox[{"sy", "/", "2"}], "*", "\[Phi]y"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"udagy", "=", 
+    RowBox[{"MatrixExp", "[", 
+     RowBox[{"I", "*", 
+      RowBox[{"sy", "/", "2"}], "*", "\[Phi]y"}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Commutator", "[", 
+    RowBox[{"A_", ",", "B_"}], "]"}], ":=", 
+   RowBox[{
+    RowBox[{"A", ".", "B"}], "-", 
+    RowBox[{"B", ".", "A"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"ACommutator", "[", 
+     RowBox[{"A_", ",", "B_"}], "]"}], ":=", 
+    RowBox[{
+     RowBox[{"A", ".", "B"}], "+", 
+     RowBox[{"B", ".", "A"}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"pauliBasis", "=", 
+   RowBox[{"PauliMatrix", "/@", 
+    RowBox[{"Range", "[", "4", "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"sx", ",", "sy", ",", "sz", ",", "s0"}], "}"}], "=", 
+   "pauliBasis"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"pauliMatrix", "=", 
+   RowBox[{
+    RowBox[{"Flatten", "/@", "pauliBasis"}], "//", "Transpose"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"pauliMatrixInv", "=", 
+   RowBox[{"Inverse", "[", "pauliMatrix", "]"}]}], ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.91328113065086*^9, 3.9132811459200163`*^9}, {
+  3.9132819653533163`*^9, 3.913281965696247*^9}, {3.916378413529907*^9, 
+  3.916378428775175*^9}, {3.918794793307403*^9, 3.918794793678658*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"71757329-922d-4858-b82d-6431f6360286"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"H0", "=", 
+   RowBox[{"PauliMatrix", "[", "1", "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"HT", "=", 
+   RowBox[{"PauliMatrix", "[", "3", "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"HS", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "B"}], "*", "H0"}], "-", 
+    RowBox[{"J", "*", "HT"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Eigenvalues", "[", "HS", "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"gs", " ", "=", 
+   RowBox[{
+    RowBox[{"Eigenvectors", "[", "HS", "]"}], "[", 
+    RowBox[{"[", "1", "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"gs", " ", "=", 
+   RowBox[{"Normalize", "[", "gs", "]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.838958742881716*^9, 3.8389588365766973`*^9}, {
+  3.8389592596382103`*^9, 3.838959261821629*^9}},
+ CellLabel->"In[6]:=",ExpressionUUID->"e3dcb6f0-158f-4f46-b766-e8ed6c73270f"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.918034455417327*^9, 3.9180344608026743`*^9}, {
+  3.918034501586196*^9, 3.9180345074902077`*^9}},
+ CellLabel->"In[41]:=",ExpressionUUID->"861ee28e-879f-4e1e-a42a-8f5c510a575e"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"Xss0", "=", 
+  RowBox[{"FullSimplify", "[", 
+   RowBox[{
+    RowBox[{"gs", ".", "H0", ".", "gs"}], ",", 
+    RowBox[{"Assumptions", "\[Rule]", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"B", "\[Element]", "Reals"}], ",", 
+       RowBox[{"J", "\[Element]", "Reals"}]}], "}"}]}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Xss0Prime", "=", 
+  RowBox[{"FullSimplify", "[", 
+   RowBox[{"D", "[", 
+    RowBox[{"Xss0", ",", "B"}], "]"}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.838958806060548*^9, 3.838958808678767*^9}, {
+   3.838958841173654*^9, 3.838958897873657*^9}, {3.8389589587105*^9, 
+   3.83895896034923*^9}, {3.838959013732202*^9, 3.838959040846921*^9}, {
+   3.838959166913032*^9, 3.8389591895866737`*^9}, 3.838959310967167*^9, {
+   3.8389667292918177`*^9, 3.838966739845752*^9}, 3.83896677326509*^9},
+ CellLabel->"In[12]:=",ExpressionUUID->"34fbb10f-db0d-4d04-804e-f4e6582aa0a9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData["Xss0Prime"], "Input",
+ CellLabel->"In[16]:=",ExpressionUUID->"273c8cfe-9587-4fc6-9f52-0c38b3c6fa63"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Xss0", "/.", 
+    RowBox[{"{", 
+     RowBox[{"J", "\[Rule]", "1"}], "}"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"B", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Xss0Prime", "/.", 
+    RowBox[{"{", 
+     RowBox[{"J", "\[Rule]", "1"}], "}"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"B", ",", 
+     RowBox[{"-", "2"}], ",", "2"}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.838959044835847*^9, 3.8389590841011887`*^9}, {
+  3.838966760370823*^9, 3.8389667659172363`*^9}},
+ CellLabel->"In[14]:=",ExpressionUUID->"ef694edd-7134-4a23-8e67-af3a6d2f01f6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["Section III Quantum Two - Level System", "Section",
+ CellChangeTimes->{{3.838969988447607*^9, 3.8389699988351727`*^9}, {
+  3.913281087237154*^9, 
+  3.913281099528658*^9}},ExpressionUUID->"de8c30ab-0748-4e96-8f5e-\
+eb2fea38d1d2"],
+
+Cell[CellGroupData[{
+Cell["Setup and steady state parameters", "Subsection",
+ CellChangeTimes->{{3.9163882602531223`*^9, 
+  3.9163882755588923`*^9}},ExpressionUUID->"19b11ace-6626-486f-a548-\
+814b1ffa9f7b"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"HT", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "Bx"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"2", "*", "J0"}], ")"}]}], "*", "sx"}], "+", 
+    RowBox[{"sz", "/", "2"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"HS", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "Bx"}], "*", "H0"}], "-", 
+    RowBox[{"J0", "*", "HT"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"HS", "//", "MatrixForm"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.917692524963861*^9, 3.917692535293106*^9}},
+ CellLabel->"In[10]:=",ExpressionUUID->"f4a49114-f045-43a2-8d0f-ea7c7526364f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"H0", "=", "sx"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"HT", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "Bx"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"2", "*", "J0"}], ")"}]}], "*", "sx"}], "+", 
+    RowBox[{"sz", "/", "2"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"HS", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", 
+      OverscriptBox["B", "~"]}], "*", "H0"}], "-", 
+    RowBox[{"J0", "*", "HT"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Eigenvalues", "[", "HS", "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"gs", " ", "=", 
+   RowBox[{
+    RowBox[{"Eigenvectors", "[", "HS", "]"}], "[", 
+    RowBox[{"[", "1", "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"gs", " ", "=", 
+   RowBox[{"Normalize", "[", "gs", "]"}]}], ";"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.838958742881716*^9, 3.8389588365766973`*^9}, {
+   3.8389592596382103`*^9, 3.838959261821629*^9}, {3.83897002030333*^9, 
+   3.8389700552171907`*^9}, {3.913281153812421*^9, 3.9132811912644033`*^9}, 
+   3.9132812718988523`*^9, {3.913281383907587*^9, 3.9132813991812353`*^9}},
+ CellLabel->"In[13]:=",ExpressionUUID->"87e47387-962b-4b35-9d87-78f1bd6a7319"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"Print", "[", 
+  RowBox[{
+  "\"\<TLS Hamiltonian \!\(\*SubscriptBox[\(H\), \
+\(S\)]\)(\!\(\*OverscriptBox[\(B\), \(~\)]\))= \>\"", ",", " ", 
+   RowBox[{"HS", "//", "MatrixForm"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", 
+  RowBox[{
+  "\"\<Initially: \!\(\*SubscriptBox[\(H\), \(S\)]\)(Bx/2)= \>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"HS", "/.", 
+     RowBox[{"{", 
+      RowBox[{
+       OverscriptBox["B", "~"], "->", "Bx"}], "}"}]}], "//", "MatrixForm"}]}],
+   "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", 
+  RowBox[{
+  "\"\<Minimal gap: \!\(\*SubscriptBox[\(H\), \(S\)]\)(Bx/2)= \>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"HS", "/.", 
+     RowBox[{"{", 
+      RowBox[{
+       OverscriptBox["B", "~"], "->", 
+       RowBox[{"Bx", "/", "2"}]}], "}"}]}], "//", "MatrixForm"}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", 
+  RowBox[{
+  "\"\<Finally: \!\(\*SubscriptBox[\(H\), \(S\)]\)(0)= \>\"", ",", " ", 
+   RowBox[{
+    RowBox[{"HS", "/.", 
+     RowBox[{"{", 
+      RowBox[{
+       OverscriptBox["B", "~"], "->", "0"}], "}"}]}], "//", "MatrixForm"}]}], 
+  "]"}]}], "Input",
+ CellChangeTimes->{{3.913281231119851*^9, 3.913281232955336*^9}, {
+  3.913281308024241*^9, 3.913281336445019*^9}, {3.913281429388631*^9, 
+  3.913281456449938*^9}, {3.913281797543181*^9, 3.9132818007753153`*^9}, {
+  3.913282195384856*^9, 3.913282308669835*^9}},
+ CellLabel->"In[26]:=",ExpressionUUID->"c6905e50-d8da-4ccf-9568-82efa68af318"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"devHBloch", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      FractionBox["Bx", "2"], "-", 
+      OverscriptBox["B", "~"]}], ",", "0", ",", 
+     FractionBox["J0", "2"]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"devHAngles", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"devHBloch", "[", 
+        RowBox[{"[", "3", "]"}], "]"}], "/", 
+       RowBox[{"devHBloch", "[", 
+        RowBox[{"[", "1", "]"}], "]"}]}], "//", "ArcCot"}], ",", 
+     RowBox[{"Pi", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"1", "-", 
+         RowBox[{"Sign", "[", 
+          RowBox[{"devHBloch", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ")"}], "/", "2"}]}]}], 
+    "}"}]}], 
+  RowBox[{"(*", 
+   RowBox[{"\[Theta]", " ", "and", " ", "\[Phi]"}], "*)"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"dev\[Theta]", ",", "dev\[Phi]"}], "}"}], "=", "devHAngles"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"devUDiag", "=", 
+   RowBox[{"uy", "/.", 
+    RowBox[{"\[Phi]y", "->", "dev\[Theta]"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"vec1", "=", 
+    RowBox[{"devUDiag", ".", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0"}], "}"}]}]}], ";"}], 
+  RowBox[{"(*", 
+   RowBox[{"Excited", " ", "state"}], "*)"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"vec2", "=", 
+    RowBox[{"devUDiag", ".", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}]}]}], ";"}], " ", 
+  RowBox[{"(*", 
+   RowBox[{"Ground", " ", "state"}], "*)"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"XssTLS", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{"vec2", ".", "H0", ".", "vec2"}], ",", 
+     RowBox[{"Assumptions", "->", 
+      RowBox[{"{", 
+       RowBox[{"J0", "\[Element]", "Reals"}], "}"}]}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Alpha]", "=", 
+   RowBox[{
+    RowBox[{"-", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"\[CapitalDelta]c", "^", "2"}], "+", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"k", "/", "2"}], ")"}], "^", "2"}]}], ")"}]}], "/", 
+    RowBox[{"(", 
+     RowBox[{"2", "*", "\[CapitalDelta]c"}], ")"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"xss", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"\[Epsilon]", "-", 
+      RowBox[{"g", "*", "Xss"}]}], ")"}], "/", "\[Alpha]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", 
+  RowBox[{
+  "\"\<Ground state expectation value <\!\(\*SubscriptBox[\(H\), \
+\(0\)]\)>=Xss(\!\(\*OverscriptBox[\(B\), \(~\)]\))= \>\"", ",", " ", 
+   "XssTLS"}], "]"}]}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.913281893398493*^9, 3.913281926163376*^9}, {
+  3.913282177477189*^9, 3.913282186552834*^9}, {3.9132823166034317`*^9, 
+  3.9132824073036222`*^9}, {3.913365822690827*^9, 3.913365828189571*^9}, {
+  3.918034701794386*^9, 3.918034702090527*^9}},
+ CellLabel->"In[19]:=",ExpressionUUID->"4b64eaac-fa9a-4eb7-9e5f-8dba40d244ca"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"Print", "[", 
+  RowBox[{"\"\<Xss initial: \>\"", ",", " ", 
+   RowBox[{"XssTLS", "/.", 
+    RowBox[{"{", 
+     RowBox[{
+      OverscriptBox[
+       StyleBox["B",
+        FontWeight->"Plain"], "~"], "->", "Bx"}], "}"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Print", "[", 
+  RowBox[{"\"\<Xss final: \>\"", ",", " ", 
+   RowBox[{"XssTLS", "/.", 
+    RowBox[{"{", 
+     RowBox[{
+      OverscriptBox[
+       StyleBox["B",
+        FontWeight->"Plain"], "~"], "->", "0"}], "}"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.913282451164947*^9, 3.913282468849194*^9}, {
+  3.913365831429305*^9, 3.913365856180254*^9}},
+ CellLabel->"In[85]:=",ExpressionUUID->"3f4f2a9c-bac6-48e3-bdea-9aad98f08e9c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"\[Alpha]", "/", 
+   RowBox[{"g", "^", "2"}]}], "//", "FullSimplify"}]], "Input",
+ CellChangeTimes->{{3.918034731189756*^9, 3.918034732444016*^9}},
+ CellLabel->"In[97]:=",ExpressionUUID->"b3c8708d-0da5-44bc-bd44-f40bca4ddc39"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"tianInsert", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Bx", "\[Rule]", "1"}], ",", 
+     RowBox[{"J0", "\[Rule]", "0.1`"}], ",", 
+     RowBox[{"\[CapitalDelta]c", "\[Rule]", 
+      RowBox[{"-", "0.05`"}]}], ",", 
+     RowBox[{"k", "\[Rule]", "0.2"}], ",", 
+     RowBox[{"g", "\[Rule]", "0.07"}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"XssTLS", "/.", "tianInsert"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     OverscriptBox["B", "~"], ",", "0", ",", "1"}], "}"}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Evaluate", "[", 
+    RowBox[{"D", "[", 
+     RowBox[{
+      RowBox[{"XssTLS", "/.", "tianInsert"}], ",", 
+      OverscriptBox["B", "~"]}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     OverscriptBox["B", "~"], ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"GridLines", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\[Alpha]", "/", 
+         RowBox[{"g", "^", "2"}]}], "/.", "tianInsert"}], "}"}]}], "}"}]}]}], 
+  "]"}]}], "Input",
+ CellChangeTimes->{{3.918034517349793*^9, 3.918034679562395*^9}, {
+  3.918034749590592*^9, 3.918034789921525*^9}, {3.9180348296405773`*^9, 
+  3.918034829932293*^9}, {3.918034865526187*^9, 3.918034891231694*^9}},
+ CellLabel->
+  "In[179]:=",ExpressionUUID->"4a9fb1b1-224f-4f4d-9c7c-f4761b7495d7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"tianInsert", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Bx", "\[Rule]", "1"}], ",", 
+     RowBox[{"J0", "\[Rule]", "0.1"}], ",", 
+     RowBox[{"\[CapitalDelta]c", "\[Rule]", 
+      RowBox[{"-", "0.05"}]}], ",", 
+     RowBox[{"k", "\[Rule]", "0.2"}], ",", 
+     RowBox[{"g", "\[Rule]", "0.075"}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"eq", "=", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"A", "==", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"xss", "/.", 
+         RowBox[{"Xss", "->", "XssTLS"}]}], "/.", 
+        RowBox[{
+         OverscriptBox["B", "~"], "->", 
+         RowBox[{"Bx", "-", 
+          RowBox[{"g", "*", "A"}]}]}]}], ")"}]}], "/.", "tianInsert"}], 
+    ")"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Epsilon]List", "=", 
+   RowBox[{"Subdivide", "[", 
+    RowBox[{"0.0", ",", "1.9", ",", "200"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"ATable", "=", 
+   RowBox[{
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{"SolveValues", "[", 
+       RowBox[{
+        RowBox[{"eq", "/.", 
+         RowBox[{"\[Epsilon]", "->", "x"}]}], ",", "A"}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"x", ",", "\[Epsilon]List"}], "}"}]}], "]"}], "//", 
+    "Transpose"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"ATable", "//", "Dimensions"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{"ListLinePlot", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"Transpose", "[", 
+      RowBox[{"{", 
+       RowBox[{"\[Epsilon]List", ",", 
+        RowBox[{
+         RowBox[{"Bx", "-", 
+          RowBox[{"g", "*", "x"}]}], "/.", "tianInsert"}]}], "}"}], "]"}], 
+     ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "ATable"}], "}"}]}], "]"}], ",", 
+   RowBox[{"AxesLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<\[Epsilon]\>\"", ",", "\"\<xss\>\""}], "}"}]}]}], 
+  "\[IndentingNewLine]", "]"}]}], "Input",
+ CellChangeTimes->{{3.913282983031871*^9, 3.9132831069118834`*^9}, {
+   3.913283162449802*^9, 3.91328316264815*^9}, {3.913283375755856*^9, 
+   3.913283521188252*^9}, {3.9132835526169357`*^9, 3.913283554481492*^9}, {
+   3.913283654076088*^9, 3.91328366025315*^9}, 3.913283709276313*^9, {
+   3.913283753875214*^9, 3.913283754281269*^9}, {3.9133657637761583`*^9, 
+   3.91336576436624*^9}, {3.9133662178468246`*^9, 3.913366231823207*^9}, {
+   3.913366264610785*^9, 3.9133662689739037`*^9}, {3.913366305127706*^9, 
+   3.913366334569071*^9}, {3.9133675226776257`*^9, 3.913367576560511*^9}, {
+   3.913367607294867*^9, 3.913367630317944*^9}, {3.918034697238947*^9, 
+   3.918034713263895*^9}, {3.918034798510688*^9, 3.9180348490743427`*^9}, {
+   3.918034916203383*^9, 3.918034953388482*^9}, {3.918035054984315*^9, 
+   3.918035072330152*^9}, 3.918035310045621*^9},
+ CellLabel->
+  "In[230]:=",ExpressionUUID->"01db8130-96f7-4bd3-b8f0-78d478846d9c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ind1", "=", 
+   RowBox[{"PossibleZeroQ", "/@", 
+    RowBox[{"Im", "[", 
+     RowBox[{"ATable", "[", 
+      RowBox[{"[", "1", "]"}], "]"}], "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"ind3", "=", 
+   RowBox[{"PossibleZeroQ", "/@", 
+    RowBox[{"Im", "[", 
+     RowBox[{"ATable", "[", 
+      RowBox[{"[", "3", "]"}], "]"}], "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Epsilon]List1", "=", 
+   RowBox[{"Pick", "[", 
+    RowBox[{"\[Epsilon]List", ",", "ind1"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Epsilon]List3", "=", 
+   RowBox[{"Pick", "[", 
+    RowBox[{"\[Epsilon]List", ",", "ind3"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"xssList1", "=", 
+   RowBox[{"Pick", "[", 
+    RowBox[{
+     RowBox[{"ATable", "[", 
+      RowBox[{"[", "1", "]"}], "]"}], ",", "ind1"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"xssList3", "=", 
+   RowBox[{"Pick", "[", 
+    RowBox[{
+     RowBox[{"ATable", "[", 
+      RowBox[{"[", "3", "]"}], "]"}], ",", "ind3"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Epsilon]List13", "=", 
+   RowBox[{"Join", "[", 
+    RowBox[{"\[Epsilon]List1", ",", "\[Epsilon]List3"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"xssList13", "=", 
+   RowBox[{"Join", "[", 
+    RowBox[{"xssList1", ",", "xssList3"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"ListLinePlot", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Transpose", "[", 
+    RowBox[{"{", 
+     RowBox[{"\[Epsilon]List13", ",", 
+      RowBox[{
+       RowBox[{"Bx", "-", 
+        RowBox[{"g", "*", "xssList13"}]}], "/.", "tianInsert"}]}], "}"}], 
+    "]"}], ",", "\[IndentingNewLine]", 
+   RowBox[{"AxesLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<\[Epsilon]\>\"", ",", 
+      "\"\<\!\(\*OverscriptBox[\(B\), \(~\)]\)\>\""}], "}"}]}]}], 
+  "\[IndentingNewLine]", "]"}]}], "Input",
+ CellChangeTimes->{{3.918226624137486*^9, 3.918226629104548*^9}, {
+  3.918226680394661*^9, 3.918227038028448*^9}},
+ CellLabel->
+  "In[376]:=",ExpressionUUID->"4108e195-4a7b-4bde-a23a-a62b030c9562"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"ListLinePlot", "[", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"Transpose", "[", 
+      RowBox[{"{", 
+       RowBox[{"\[Epsilon]List", ",", 
+        RowBox[{
+         RowBox[{"Bx", "-", 
+          RowBox[{"g", "*", "x"}]}], "/.", "tianInsert"}]}], "}"}], "]"}], 
+     ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "ATable"}], "}"}]}], "]"}], ",", 
+   RowBox[{"AxesLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<\[Epsilon]\>\"", ",", "\"\<xss\>\""}], "}"}]}]}], 
+  "\[IndentingNewLine]", "]"}]], "Input",
+ CellLabel->
+  "In[305]:=",ExpressionUUID->"1d677ade-c401-4333-9117-e51a7c80a228"]
+}, Open  ]],
+
+Cell[BoxData[{
+ RowBox[{"Clear", "[", "XssFunc", "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"XssFunc", "[", 
+    RowBox[{"\[Epsilon]In_", "?", "NumericQ"}], "]"}], ":=", 
+   RowBox[{"Select", "[", 
+    RowBox[{
+     RowBox[{"SolveValues", "[", 
+      RowBox[{
+       RowBox[{"eq", "/.", 
+        RowBox[{"\[Epsilon]", "->", "\[Epsilon]In"}]}], ",", "A"}], "]"}], 
+     ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Im", "[", "#", "]"}], "==", "0"}], "&"}]}], "]"}]}], 
+  ";"}]}], "Input",
+ CellChangeTimes->{{3.918035138542642*^9, 3.9180351567129803`*^9}, {
+  3.918035241382257*^9, 3.918035272592041*^9}},
+ CellLabel->
+  "In[226]:=",ExpressionUUID->"2832462a-908d-4fa4-b257-cdf0cbc1577a"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"FindRoot", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Min", "[", 
+     RowBox[{"Abs", "[", 
+      RowBox[{"Bx", "-", 
+       RowBox[{"g", "*", 
+        RowBox[{"XssFunc", "[", "x", "]"}]}], " ", "-", "1"}], "]"}], "]"}], "/.",
+     "tianInsert"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", "1.5"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"FindRoot", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Min", "[", 
+     RowBox[{"Abs", "[", 
+      RowBox[{"Bx", "-", 
+       RowBox[{"g", "*", 
+        RowBox[{"XssFunc", "[", "x", "]"}]}], " ", "-", "0.5"}], "]"}], "]"}],
+     "/.", "tianInsert"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", "0.7"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"FindRoot", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Min", "[", 
+     RowBox[{"Abs", "[", 
+      RowBox[{"Bx", "-", 
+       RowBox[{"g", "*", 
+        RowBox[{"XssFunc", "[", "x", "]"}]}], " ", "-", "0"}], "]"}], "]"}], "/.",
+     "tianInsert"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"x", ",", "0"}], "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.9180351842999067`*^9, 3.918035184415781*^9}, {
+  3.91803525490206*^9, 3.918035409267099*^9}},
+ CellLabel->
+  "In[251]:=",ExpressionUUID->"198d0c73-0a54-4b03-844d-55ac55af16b9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"sp", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"sx", "+", 
+      RowBox[{"I", "*", "sy"}]}], ")"}], "/", "2"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"sm", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"sx", "-", 
+      RowBox[{"I", "*", "sy"}]}], ")"}], "/", "2"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Rho]Mat", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"\[Rho]", "[", 
+      RowBox[{"i", ",", "j"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "2"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"j", ",", "2"}], "}"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"\[Sigma]vec", "=", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"Tr", "[", 
+     RowBox[{"sp", ".", "\[Rho]Mat"}], "]"}], ",", 
+    RowBox[{"Tr", "[", 
+     RowBox[{"sm", ".", "\[Rho]Mat"}], "]"}], ",", 
+    RowBox[{"Tr", "[", 
+     RowBox[{
+      RowBox[{"DiagonalMatrix", "[", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", "0"}], "}"}], "]"}], ".", "\[Rho]Mat"}], "]"}]}], 
+   "}"}]}]}], "Input",
+ CellChangeTimes->{{3.9180375545103493`*^9, 3.918037679458103*^9}, {
+  3.9180377701262083`*^9, 3.918037770771593*^9}},
+ CellLabel->
+  "In[288]:=",ExpressionUUID->"67798cbc-4dbb-4309-82ea-2c2cc8560248"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"blochVec", "=", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"Tr", "[", 
+     RowBox[{"sx", ".", "\[Rho]Mat"}], "]"}], ",", 
+    RowBox[{"Tr", "[", 
+     RowBox[{"sy", ".", "\[Rho]Mat"}], "]"}], ",", 
+    RowBox[{"Tr", "[", 
+     RowBox[{"sz", ".", "\[Rho]Mat"}], "]"}]}], "}"}]}]], "Input",
+ CellChangeTimes->{{3.918037595959735*^9, 3.9180376477945747`*^9}},
+ CellLabel->
+  "In[298]:=",ExpressionUUID->"c24454bb-beb2-4052-8f20-21de4c68b046"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"blochVec", "[", 
+      RowBox[{"[", "1", "]"}], "]"}], "+", 
+     RowBox[{"I", "*", 
+      RowBox[{"blochVec", "[", 
+       RowBox[{"[", "2", "]"}], "]"}]}]}], ")"}], "/", "2"}], "//", 
+  "Simplify"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"blochVec", "[", 
+      RowBox[{"[", "1", "]"}], "]"}], "-", 
+     RowBox[{"I", "*", 
+      RowBox[{"blochVec", "[", 
+       RowBox[{"[", "2", "]"}], "]"}]}]}], ")"}], "/", "2"}], "//", 
+  "Simplify"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"blochVec", "[", 
+      RowBox[{"[", "3", "]"}], "]"}], "+", "1"}], ")"}], "/", "2"}], "//", 
+  "Simplify"}]}], "Input",
+ CellChangeTimes->{{3.9180377000222054`*^9, 3.918037756828426*^9}, {
+  3.918037814742998*^9, 3.918037820436696*^9}, {3.918037852572508*^9, 
+  3.918037857838758*^9}},
+ CellLabel->
+  "In[302]:=",ExpressionUUID->"db6291b7-2420-49c5-9bd3-f8fe031e47a3"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["Solve coupled non - linear differential equations", "Subsection",
+ CellChangeTimes->{{3.916388234312854*^9, 
+  3.9163882481895*^9}},ExpressionUUID->"a0bdafba-ecbe-47ce-bb47-aa845fe7fdba"],
+
+Cell[CellGroupData[{
+Cell["Hermitian operators Q,P etc", "Subsubsection",
+ CellChangeTimes->{{3.918007768570108*^9, 
+  3.918007818614358*^9}},ExpressionUUID->"2cd16f79-21c9-48f5-a0b9-\
+af40082c6e3c"],
+
+Cell[CellGroupData[{
+Cell[BoxData["sx"], "Input",
+ CellChangeTimes->{{3.919064808280428*^9, 3.919064808477976*^9}},
+ CellLabel->"In[77]:=",ExpressionUUID->"41fc41e9-9ff1-4ee9-90ae-b93fc22e1122"]
+}, Open  ]],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"tildeInsert", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      OverscriptBox["B", "~"], "->", 
+      RowBox[{"Bx", "-", 
+       RowBox[{"g", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"a", "[", "t", "]"}], "+", 
+          RowBox[{
+           SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}]}], ")"}]}]}]}], 
+     ",", 
+     RowBox[{
+      OverscriptBox["\[Epsilon]", "~"], "->", 
+      RowBox[{"\[Epsilon]", "-", 
+       RowBox[{"g", "*", 
+        RowBox[{"X", "[", "t", "]"}]}]}]}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dX", "=", 
+   RowBox[{
+    RowBox[{"I", "*", 
+     RowBox[{"pauliMatrixInv", ".", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{"Commutator", "[", 
+        RowBox[{"HS", ",", "sx"}], "]"}], "]"}], ".", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"X", "[", "t", "]"}], ",", 
+        RowBox[{"Y", "[", "t", "]"}], ",", 
+        RowBox[{"Z", "[", "t", "]"}], ",", "0"}], "}"}]}]}], "/.", 
+    "tildeInsert"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dY", "=", 
+   RowBox[{
+    RowBox[{"I", "*", 
+     RowBox[{"pauliMatrixInv", ".", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{"Commutator", "[", 
+        RowBox[{"HS", ",", "sy"}], "]"}], "]"}], ".", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"X", "[", "t", "]"}], ",", 
+        RowBox[{"Y", "[", "t", "]"}], ",", 
+        RowBox[{"Z", "[", "t", "]"}], ",", "0"}], "}"}]}]}], "/.", 
+    "tildeInsert"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dZ", "=", 
+   RowBox[{
+    RowBox[{"I", "*", 
+     RowBox[{"pauliMatrixInv", ".", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{"Commutator", "[", 
+        RowBox[{"HS", ",", "sz"}], "]"}], "]"}], ".", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"X", "[", "t", "]"}], ",", 
+        RowBox[{"Y", "[", "t", "]"}], ",", 
+        RowBox[{"Z", "[", "t", "]"}], ",", "0"}], "}"}]}]}], "/.", 
+    "tildeInsert"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"da", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"I", "*", "\[CapitalDelta]c", "*", 
+      RowBox[{"a", "[", "t", "]"}]}], "-", 
+     RowBox[{
+      RowBox[{"k", "/", "2"}], "*", 
+      RowBox[{"a", "[", "t", "]"}]}], "+", 
+     RowBox[{"I", "*", 
+      OverscriptBox["\[Epsilon]", "~"]}]}], "/.", "tildeInsert"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    SuperscriptBox["da", "\[Dagger]"], "=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"-", "I"}], "*", "\[CapitalDelta]c", "*", 
+       RowBox[{
+        SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}]}], "-", 
+      RowBox[{
+       RowBox[{"k", "/", "2"}], "*", 
+       RowBox[{
+        SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}]}], "-", 
+      RowBox[{"I", "*", 
+       OverscriptBox["\[Epsilon]", "~"]}]}], "/.", "tildeInsert"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"aToQP", "=", 
+   RowBox[{
+    RowBox[{"Solve", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Q", "[", "t", "]"}], "==", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"a", "[", "t", "]"}], "+", 
+           RowBox[{
+            SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}]}], ")"}]}], ",", 
+        RowBox[{
+         RowBox[{"P", "[", "t", "]"}], "==", 
+         RowBox[{"I", "*", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}], "-", 
+            RowBox[{"a", "[", "t", "]"}]}], ")"}]}]}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"a", "[", "t", "]"}], ",", 
+        RowBox[{
+         SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}]}], "}"}]}], "]"}], 
+    "[", 
+    RowBox[{"[", "1", "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dQ", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"da", "+", 
+      SuperscriptBox["da", "\[Dagger]"]}], "/.", "aToQP"}], "//", 
+    "Simplify"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dP", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"I", "*", 
+      RowBox[{"(", 
+       RowBox[{
+        SuperscriptBox["da", "\[Dagger]"], "-", "da"}], ")"}]}], "/.", 
+     "aToQP"}], "//", "Simplify"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dglsQP", "=", 
+   RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"X", "'"}], "[", "t", "]"}], "==", 
+      RowBox[{"Simplify", "[", 
+       RowBox[{"dX", "/.", "aToQP"}], "]"}]}], ",", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Y", "'"}], "[", "t", "]"}], "==", 
+      RowBox[{"Simplify", "[", 
+       RowBox[{"dY", "/.", "aToQP"}], "]"}]}], ",", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Z", "'"}], "[", "t", "]"}], "==", 
+      RowBox[{"Simplify", "[", 
+       RowBox[{"dZ", "/.", "aToQP"}], "]"}]}], ",", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Q", "'"}], "[", "t", "]"}], "==", "dQ"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"P", "'"}], "[", "t", "]"}], "==", "dP"}]}], 
+    "\[IndentingNewLine]", "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dglsQPInit", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"X", "[", "0", "]"}], "==", "x0"}], ",", 
+     RowBox[{
+      RowBox[{"Y", "[", "0", "]"}], "==", "y0"}], ",", 
+     RowBox[{
+      RowBox[{"Z", "[", "0", "]"}], "==", "z0"}], ",", 
+     RowBox[{
+      RowBox[{"Q", "[", "0", "]"}], "==", "Q0"}], ",", 
+     RowBox[{
+      RowBox[{"P", "[", "0", "]"}], "==", "P0"}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"varListQP", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"X", "[", "t", "]"}], ",", 
+      RowBox[{"Y", "[", "t", "]"}], ",", 
+      RowBox[{"Z", "[", "t", "]"}], ",", 
+      RowBox[{"Q", "[", "t", "]"}], ",", 
+      RowBox[{"P", "[", "t", "]"}]}], "}"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dglsQPss", "=", "dglsQP"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"dglsQPss", "[", 
+    RowBox[{"[", 
+     RowBox[{"All", ",", "1"}], "]"}], "]"}], "=", "0"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"dglsQPss", ";"}]}], "Input",
+ CellChangeTimes->{{3.918794943081794*^9, 3.9187951998728952`*^9}, {
+  3.9187952409149714`*^9, 3.918795254139266*^9}, {3.9187952908889027`*^9, 
+  3.9187953010926733`*^9}, {3.9187953710883417`*^9, 3.91879537903624*^9}, {
+  3.9187955917720127`*^9, 3.918795593787068*^9}, {3.918795681125564*^9, 
+  3.918795692482016*^9}, {3.919063807773642*^9, 3.919063808421393*^9}},
+ CellLabel->"In[43]:=",ExpressionUUID->"1f997bb2-d8c0-4a1d-a380-253da7c4348b"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"HS", "/.", "tildeInsert"}], "//", "MatrixForm"}]], "Input",
+ CellChangeTimes->{{3.9190649959192867`*^9, 3.919065010922819*^9}},
+ CellLabel->"In[80]:=",ExpressionUUID->"8ce345fd-9d42-4f7e-bbaa-f457419ea037"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"dX", "/.", "aToQP"}], "//", "Simplify"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dY", "/.", "aToQP"}], "//", "Simplify"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dZ", "/.", "aToQP"}], "//", "Simplify"}]}], "Input",
+ CellChangeTimes->{{3.919063814743847*^9, 3.919063851906661*^9}, {
+  3.919063882606256*^9, 3.919063889721428*^9}},
+ CellLabel->"In[62]:=",ExpressionUUID->"f65c6661-bb0e-465c-b090-f8bca339a3d2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{"dQ", "\[IndentingNewLine]", "dP"}], "Input",
+ CellChangeTimes->{{3.91906391173531*^9, 3.919063918327807*^9}, {
+  3.919064152951047*^9, 3.919064172444257*^9}, {3.919064527497858*^9, 
+  3.9190645381691732`*^9}},
+ CellLabel->"In[75]:=",ExpressionUUID->"959d3330-f6ef-41f3-9b0f-592511acab30"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"aToQP", "//", "Expand"}]], "Input",
+ CellChangeTimes->{{3.9190639714909697`*^9, 3.9190639804092007`*^9}},
+ CellLabel->"In[70]:=",ExpressionUUID->"2c71fbaa-502c-479f-ac3c-c0a3826a0790"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.91906399400064*^9, 
+  3.9190639958408823`*^9}},ExpressionUUID->"23b6e041-2e7a-4b6d-a46d-\
+5b1d568e6744"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Hinit", "=", 
+   RowBox[{
+    RowBox[{"HS", "/.", 
+     RowBox[{
+      OverscriptBox["B", "~"], "->", "Bx"}]}], "/.", "tianInsert"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"vec0", ",", "vec1"}], "}"}], "=", 
+   RowBox[{"Eigenvectors", "[", "Hinit", "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"tianInit", "=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"x0", "->", 
+       RowBox[{
+        RowBox[{"Conjugate", "[", "vec0", "]"}], ".", "sx", ".", "vec0"}]}], 
+      ",", 
+      RowBox[{"y0", "->", 
+       RowBox[{
+        RowBox[{"Conjugate", "[", "vec0", "]"}], ".", "sy", ".", "vec0"}]}], 
+      ",", 
+      RowBox[{"z0", "->", 
+       RowBox[{
+        RowBox[{"Conjugate", "[", "vec0", "]"}], ".", "sz", ".", "vec0"}]}], 
+      ",", 
+      RowBox[{"Q0", "->", "0"}], ",", 
+      RowBox[{"P0", "->", "0"}]}], "}"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"tMax", "=", "1000"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"sol", "=", 
+  RowBox[{"NDSolveValue", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"Join", "[", 
+        RowBox[{"dglsQP", ",", 
+         RowBox[{"{", "dglsQPInit", "}"}]}], "]"}], "/.", "tianInsert"}], "/.",
+       "tianInit"}], "/.", 
+     RowBox[{"{", 
+      RowBox[{"\[Epsilon]", "->", "0.35"}], "}"}]}], ",", "varListQP", ",", 
+    RowBox[{"{", 
+     RowBox[{"t", ",", "0", ",", "tMax"}], "}"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"sol", "[", 
+       RowBox[{"[", "1", "]"}], "]"}], "//", "Re"}], ",", 
+     RowBox[{
+      RowBox[{"sol", "[", 
+       RowBox[{"[", "2", "]"}], "]"}], "//", "Re"}], ",", 
+     RowBox[{
+      RowBox[{"sol", "[", 
+       RowBox[{"[", "3", "]"}], "]"}], "//", "Re"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", "0", ",", "tMax"}], "}"}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotLegends", "->", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<\[Sigma]x\>\"", ",", "\"\<\[Sigma]y\>\"", ",", 
+      "\"\<\[Sigma]z\>\""}], "}"}]}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"sol", "[", 
+      RowBox[{"[", "4", "]"}], "]"}], ",", 
+     RowBox[{"sol", "[", 
+      RowBox[{"[", "5", "]"}], "]"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", "0", ",", "tMax"}], "}"}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotLegends", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Q\>\"", ",", "\"\<P\>\""}], "}"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.9187953214939623`*^9, 3.918795374098126*^9}, {
+   3.918795412741562*^9, 3.918795412866435*^9}, 3.918795533211238*^9, 
+   3.918795603709621*^9},
+ CellLabel->
+  "In[339]:=",ExpressionUUID->"5ecf0ab0-16bf-431b-b2c2-4591d3b334b3"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[TextData[{
+ "Non-hermitian operators a,",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["a", "\[Dagger]"], TraditionalForm]],ExpressionUUID->
+  "a9b1a89f-b19d-4415-bf23-ea9777402f93"],
+ " etc"
+}], "Subsubsection",
+ CellChangeTimes->{{3.918007768570108*^9, 
+  3.918007798216876*^9}},ExpressionUUID->"8f6e2649-5a56-411d-a84f-\
+41c88f78ff59"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"tildeInsert", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      OverscriptBox["B", "~"], "->", 
+      RowBox[{"Bx", "-", 
+       RowBox[{"g", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"a", "[", "t", "]"}], "+", 
+          RowBox[{
+           SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}]}], ")"}]}]}]}], 
+     ",", 
+     RowBox[{
+      OverscriptBox["\[Epsilon]", "~"], "->", 
+      RowBox[{"\[Epsilon]", "-", 
+       RowBox[{"g", "*", 
+        RowBox[{"X", "[", "t", "]"}]}]}]}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dX", "=", 
+   RowBox[{
+    RowBox[{"I", "*", 
+     RowBox[{"pauliMatrixInv", ".", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{"Commutator", "[", 
+        RowBox[{"HS", ",", "sx"}], "]"}], "]"}], ".", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"X", "[", "t", "]"}], ",", 
+        RowBox[{"Y", "[", "t", "]"}], ",", 
+        RowBox[{"Z", "[", "t", "]"}], ",", "0"}], "}"}]}]}], "/.", 
+    "tildeInsert"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dY", "=", 
+   RowBox[{
+    RowBox[{"I", "*", 
+     RowBox[{"pauliMatrixInv", ".", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{"Commutator", "[", 
+        RowBox[{"HS", ",", "sy"}], "]"}], "]"}], ".", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"X", "[", "t", "]"}], ",", 
+        RowBox[{"Y", "[", "t", "]"}], ",", 
+        RowBox[{"Z", "[", "t", "]"}], ",", "0"}], "}"}]}]}], "/.", 
+    "tildeInsert"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dZ", "=", 
+   RowBox[{
+    RowBox[{"I", "*", 
+     RowBox[{"pauliMatrixInv", ".", 
+      RowBox[{"Flatten", "[", 
+       RowBox[{"Commutator", "[", 
+        RowBox[{"HS", ",", "sz"}], "]"}], "]"}], ".", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"X", "[", "t", "]"}], ",", 
+        RowBox[{"Y", "[", "t", "]"}], ",", 
+        RowBox[{"Z", "[", "t", "]"}], ",", "0"}], "}"}]}]}], "/.", 
+    "tildeInsert"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"da", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"I", "*", "\[CapitalDelta]c", "*", 
+      RowBox[{"a", "[", "t", "]"}]}], "-", 
+     RowBox[{
+      RowBox[{"k", "/", "2"}], "*", 
+      RowBox[{"a", "[", "t", "]"}]}], "+", 
+     RowBox[{"I", "*", 
+      OverscriptBox["\[Epsilon]", "~"]}]}], "/.", "tildeInsert"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   SuperscriptBox["da", "\[Dagger]"], "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "I"}], "*", "\[CapitalDelta]c", "*", 
+      RowBox[{
+       SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}]}], "-", 
+     RowBox[{
+      RowBox[{"k", "/", "2"}], "*", 
+      RowBox[{
+       SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}]}], "-", 
+     RowBox[{"I", "*", 
+      OverscriptBox["\[Epsilon]", "~"]}]}], "/.", "tildeInsert"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dgls", "=", 
+   RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"X", "'"}], "[", "t", "]"}], "==", "dX"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Y", "'"}], "[", "t", "]"}], "==", "dY"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Z", "'"}], "[", "t", "]"}], "==", "dZ"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"a", "'"}], "[", "t", "]"}], "==", "da"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        SuperscriptBox["a", "\[Dagger]"], "'"}], "[", "t", "]"}], "==", 
+      SuperscriptBox["da", "\[Dagger]"]}]}], "\[IndentingNewLine]", "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"dglsInit", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"X", "[", "0", "]"}], "==", "x0"}], ",", 
+     RowBox[{
+      RowBox[{"Y", "[", "0", "]"}], "==", "y0"}], ",", 
+     RowBox[{
+      RowBox[{"Z", "[", "0", "]"}], "==", "z0"}], ",", 
+     RowBox[{
+      RowBox[{"a", "[", "0", "]"}], "==", "a0"}], ",", 
+     RowBox[{
+      RowBox[{
+       SuperscriptBox["a", "\[Dagger]"], "[", "0", "]"}], "==", 
+      SuperscriptBox["a0", "\[Dagger]"]}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"tianInsert", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Bx", "\[Rule]", "1"}], ",", 
+     RowBox[{"J0", "\[Rule]", "0.1"}], ",", 
+     RowBox[{"\[CapitalDelta]c", "\[Rule]", 
+      RowBox[{"-", "0.05"}]}], ",", 
+     RowBox[{"k", "\[Rule]", "0.1"}], ",", 
+     RowBox[{"g", "\[Rule]", "0.075"}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"varList", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"X", "[", "t", "]"}], ",", 
+     RowBox[{"Y", "[", "t", "]"}], ",", 
+     RowBox[{"Z", "[", "t", "]"}], ",", 
+     RowBox[{"a", "[", "t", "]"}], ",", 
+     RowBox[{
+      SuperscriptBox["a", "\[Dagger]"], "[", "t", "]"}]}], "}"}]}], 
+  ";"}]}], "Input",
+ CellLabel->
+  "In[346]:=",ExpressionUUID->"3c8ecc84-357d-4077-8d98-26d84d180f13"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Hinit", "=", 
+   RowBox[{
+    RowBox[{"HS", "/.", 
+     RowBox[{
+      OverscriptBox["B", "~"], "->", "Bx"}]}], "/.", "tianInsert"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"vec0", ",", "vec1"}], "}"}], "=", 
+   RowBox[{"Eigenvectors", "[", "Hinit", "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"tianInit", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"x0", "->", 
+      RowBox[{
+       RowBox[{"Conjugate", "[", "vec0", "]"}], ".", "sx", ".", "vec0"}]}], 
+     ",", 
+     RowBox[{"y0", "->", 
+      RowBox[{
+       RowBox[{"Conjugate", "[", "vec0", "]"}], ".", "sy", ".", "vec0"}]}], 
+     ",", 
+     RowBox[{"z0", "->", 
+      RowBox[{
+       RowBox[{"Conjugate", "[", "vec0", "]"}], ".", "sz", ".", "vec0"}]}], 
+     ",", 
+     RowBox[{"a0", "->", "0"}], ",", 
+     RowBox[{
+      SuperscriptBox["a0", "\[Dagger]"], "->", "0"}]}], "}"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"tMax", "=", "1000"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"sol", "=", 
+  RowBox[{"NDSolveValue", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"Join", "[", 
+        RowBox[{"dgls", ",", 
+         RowBox[{"{", "dglsInit", "}"}]}], "]"}], "/.", "tianInsert"}], "/.", 
+      "tianInit"}], "/.", 
+     RowBox[{"{", 
+      RowBox[{"\[Epsilon]", "->", "0.35"}], "}"}]}], ",", "varList", ",", 
+    RowBox[{"{", 
+     RowBox[{"t", ",", "0", ",", "tMax"}], "}"}]}], 
+   "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"sol", "[", 
+       RowBox[{"[", "1", "]"}], "]"}], "//", "Re"}], ",", 
+     RowBox[{
+      RowBox[{"sol", "[", 
+       RowBox[{"[", "2", "]"}], "]"}], "//", "Re"}], ",", 
+     RowBox[{
+      RowBox[{"sol", "[", 
+       RowBox[{"[", "3", "]"}], "]"}], "//", "Re"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", "0", ",", "tMax"}], "}"}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotLegends", "->", 
+    RowBox[{"{", 
+     RowBox[{
+     "\"\<\[Sigma]x\>\"", ",", "\"\<\[Sigma]y\>\"", ",", 
+      "\"\<\[Sigma]z\>\""}], "}"}]}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"sol", "[", 
+       RowBox[{"[", "4", "]"}], "]"}], "+", 
+      RowBox[{"sol", "[", 
+       RowBox[{"[", "5", "]"}], "]"}]}], ",", 
+     RowBox[{"I", "*", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"sol", "[", 
+         RowBox[{"[", "5", "]"}], "]"}], "-", 
+        RowBox[{"sol", "[", 
+         RowBox[{"[", "4", "]"}], "]"}]}], ")"}]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", "0", ",", "tMax"}], "}"}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotLegends", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Q\>\"", ",", "\"\<P\>\""}], "}"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.916383436290169*^9, 3.91638345912591*^9}, {
+   3.9163835129028177`*^9, 3.916383520233548*^9}, {3.916383625401807*^9, 
+   3.916383632493075*^9}, {3.9163839089672003`*^9, 3.916383943713101*^9}, {
+   3.916383976525711*^9, 3.916383977837948*^9}, {3.916384194157248*^9, 
+   3.916384213201107*^9}, {3.91638439611864*^9, 3.916384397511462*^9}, 
+   3.916384765752059*^9, {3.916384822278961*^9, 3.916384849870245*^9}, {
+   3.916388081297467*^9, 3.916388086478114*^9}, {3.91638832075953*^9, 
+   3.9163883466785603`*^9}, {3.916388382074358*^9, 3.916388429323698*^9}, {
+   3.9163886199760313`*^9, 3.916388671626397*^9}, {3.916388725405714*^9, 
+   3.916388864746406*^9}, {3.916389320330016*^9, 3.9163893611262074`*^9}, {
+   3.9163902530324173`*^9, 3.9163902627083597`*^9}, {3.916405405283835*^9, 
+   3.916405411472723*^9}, {3.918010728168332*^9, 3.91801076449653*^9}, {
+   3.9180113439660273`*^9, 3.9180113591051493`*^9}, {3.9187953076502666`*^9, 
+   3.918795308394257*^9}},
+ CellLabel->
+  "In[356]:=",ExpressionUUID->"91e4dfa4-eaf3-450b-af8e-401b98260a4e"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell["(Legacy) Section III Quantum Two - Level System", "Section",
+ CellChangeTimes->{{3.838969988447607*^9, 3.8389699988351727`*^9}, {
+  3.913281087237154*^9, 
+  3.9132810916260433`*^9}},ExpressionUUID->"28119057-2ad8-492f-adb9-\
+a29558aea426"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"H0", "=", 
+   RowBox[{"PauliMatrix", "[", "1", "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"HT", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"-", "Bx"}], "/", "2"}], "/", "J0"}], "*", 
+     RowBox[{"PauliMatrix", "[", "1", "]"}]}], "+", 
+    RowBox[{
+     RowBox[{"PauliMatrix", "[", "3", "]"}], "/", "2"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"HS", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "Bt"}], "*", "H0"}], "-", 
+    RowBox[{"J0", "*", "HT"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Eigenvalues", "[", "HS", "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"gs", " ", "=", 
+   RowBox[{
+    RowBox[{"Eigenvectors", "[", "HS", "]"}], "[", 
+    RowBox[{"[", "1", "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"gs", " ", "=", 
+   RowBox[{"Normalize", "[", "gs", "]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.838958742881716*^9, 3.8389588365766973`*^9}, {
+  3.8389592596382103`*^9, 3.838959261821629*^9}, {3.83897002030333*^9, 
+  3.8389700552171907`*^9}},
+ CellLabel->"In[70]:=",ExpressionUUID->"a9c1169c-c879-4caa-aab8-73180b29ea26"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData["Xss0"], "Input",
+ CellChangeTimes->{{3.8389705556282988`*^9, 3.838970558262903*^9}},
+ CellLabel->
+  "In[121]:=",ExpressionUUID->"bffa28b5-b229-435e-990e-a267d2199eef"]
+}, Open  ]],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Xss0", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{"gs", ".", "H0", ".", "gs"}], ",", 
+     RowBox[{"Assumptions", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Bx", "\[Element]", "Reals"}], ",", 
+        RowBox[{"Bt", "\[Element]", "Reals"}], ",", 
+        RowBox[{"J0", "\[Element]", "Reals"}]}], "}"}]}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Xss0Prime", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{"D", "[", 
+     RowBox[{"Xss0", ",", "Bt"}], "]"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Xss", "[", "B_", "]"}], ":=", 
+   RowBox[{"Xss0", "/.", 
+    RowBox[{"Bt", "\[Rule]", "B"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"xssSelfConsistent", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"\[Epsilon]", "-", 
+      RowBox[{"g", "*", 
+       RowBox[{"Xss", "[", 
+        RowBox[{"Bx", "-", 
+         RowBox[{"g", "*", "x"}]}], "]"}]}]}], ")"}], "/", "\[Alpha]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"alphaInsert", "=", 
+   RowBox[{"{", 
+    RowBox[{"\[Alpha]", "\[Rule]", 
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"\[CapitalDelta]c", "^", "2"}], "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"k", "/", "2"}], ")"}], "^", "2"}]}], ")"}]}], "/", 
+      RowBox[{"(", 
+       RowBox[{"2", "\[CapitalDelta]c"}], ")"}]}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"tianInsert", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Bx", "\[Rule]", "1"}], ",", 
+     RowBox[{"J0", "\[Rule]", "0.1"}], ",", 
+     RowBox[{"\[CapitalDelta]c", "\[Rule]", 
+      RowBox[{"-", "0.05"}]}], ",", 
+     RowBox[{"k", "\[Rule]", "0.1"}], ",", 
+     RowBox[{"g", "\[Rule]", "0.075"}]}], "}"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.838970065132951*^9, 3.838970095948587*^9}, {
+  3.838970166132868*^9, 3.838970190022169*^9}, {3.838970224692333*^9, 
+  3.8389702447838383`*^9}, {3.838970299693677*^9, 3.838970322208704*^9}, {
+  3.838970353535594*^9, 3.83897044879904*^9}, {3.838970536264433*^9, 
+  3.8389705793659363`*^9}},
+ CellLabel->
+  "In[122]:=",ExpressionUUID->"4b398f33-8fd4-490b-a9ca-b644b8c0a5e6"],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Xss0", "/.", "tianInsert"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"Bt", ",", "0", ",", "1"}], "}"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Xss0Prime", "/.", "tianInsert"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"Bt", ",", "0", ",", "1"}], "}"}], ",", 
+   RowBox[{"PlotRange", "\[Rule]", "All"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.8389702041122847`*^9, 3.838970214843129*^9}, {
+  3.838970260561144*^9, 3.83897027194925*^9}},
+ CellLabel->"In[97]:=",ExpressionUUID->"d086440c-ebf8-43be-b086-531cc6db3299"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"xSol", "=", 
+   RowBox[{"x", "/.", 
+    RowBox[{"Solve", "[", 
+     RowBox[{
+      RowBox[{"x", "\[Equal]", 
+       RowBox[{"(", 
+        RowBox[{"xssSelfConsistent", "/.", "alphaInsert"}], ")"}]}], ",", 
+      "x"}], "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"xSolPlot", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"xSol", "/.", "tianInsert"}], "//", "Simplify"}], "//", "Re"}]}],
+   ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{"xSolPlot", ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Epsilon]", ",", "0.", ",", "0.6"}], "}"}], ",", 
+   RowBox[{"PlotLegends", "\[Rule]", "Automatic"}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"xSolPlot", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"xSol", "/.", "tianInsert"}], "//", "Simplify"}], "//", "Im"}]}],
+   ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{"xSolPlot", ",", 
+   RowBox[{"{", 
+    RowBox[{"\[Epsilon]", ",", "0.", ",", "0.6"}], "}"}], ",", 
+   RowBox[{"PlotLegends", "\[Rule]", "Automatic"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.838970425325987*^9, 3.8389704364094677`*^9}, {
+  3.838970469052771*^9, 3.83897049558139*^9}, {3.8389706077874413`*^9, 
+  3.8389707213672132`*^9}, {3.838970918649119*^9, 3.83897100016504*^9}, {
+  3.838971035429439*^9, 3.838971072993684*^9}, {3.838971287543432*^9, 
+  3.838971311797353*^9}, {3.838971362119135*^9, 3.8389713706534767`*^9}},
+ CellLabel->
+  "In[198]:=",ExpressionUUID->"b10aa362-1550-47be-8b20-ec85c7bb290f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"xSol", "/.", "tianInsert"}], "/.", 
+  RowBox[{"\[Epsilon]", "\[Rule]", "0.07"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"xSol", "/.", "tianInsert"}], "/.", 
+  RowBox[{"\[Epsilon]", "\[Rule]", "0.59"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Bx", "/", "g"}], "/.", "tianInsert"}]}], "Input",
+ CellChangeTimes->{{3.8389713805888147`*^9, 3.838971409557342*^9}, {
+  3.838971485669269*^9, 3.838971486570445*^9}, {3.8389715169868603`*^9, 
+  3.8389715356947727`*^9}},
+ CellLabel->
+  "In[206]:=",ExpressionUUID->"d80b15b0-f07d-41e0-8a46-d16ae0cfd94e"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.838971526281979*^9, 
+  3.838971527680407*^9}},ExpressionUUID->"a7ce4808-99de-42ee-8c6f-\
+dca207fcf43b"],
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"xSol", "/.", "tianInsert"}], "/.", 
+  RowBox[{"\[Epsilon]", "\[Rule]", "0.34"}]}]], "Input",
+ CellChangeTimes->{{3.838971004731681*^9, 3.838971030296913*^9}},
+ CellLabel->
+  "In[180]:=",ExpressionUUID->"f314b1a1-17b5-4099-8a1f-391bb3f93d37"]
+}, Open  ]]
+}, Closed]]
+},
+Evaluator->"Local2",
+WindowSize->{1440., 760.5},
+WindowMargins->{{0, Automatic}, {Automatic, 7.5}},
+FrontEndVersion->"12.1 for Linux x86 (64-bit) (June 19, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"b56a76fc-03a9-4a8b-93c5-ff003bd1f3ae"
+]
