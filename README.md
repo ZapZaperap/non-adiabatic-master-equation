@@ -7,6 +7,6 @@ Research code for driven open quantum systems, including driven harmonic oscilla
 - `python/driven_ho.ipynb` covers the driven harmonic oscillator.
 - `mathematica/` contains symbolic derivations for driven systems and spin squeezing. Generated cells were stripped from the notebook sources.
 
-Use the same Python environment as the companion `jtools` package. The notebooks use NumPy, SciPy, QuTiP, Matplotlib, and NLopt for selected optimization examples. The Tian cumulant source also requires Julia.
+Use the same Python environment as the companion `jtools` package. With the repositories cloned side by side, install it with `python -m pip install -r ../jtools/requirements.txt ../jtools`. The Tian cumulant source also requires Julia.
 
 Install `nbstripout` into the active environment and run `nbstripout --install --attributes .gitattributes` once per clone. The Git clean filter removes saved code outputs and execution counts when notebooks are staged.
