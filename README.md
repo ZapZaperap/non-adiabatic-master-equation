@@ -9,4 +9,6 @@ Research code for driven open quantum systems, including driven harmonic oscilla
 
 Use the same Python environment as the companion `jtools` package. With the repositories cloned side by side, install it with `python -m pip install -r ../jtools/requirements.txt ../jtools`. The Tian cumulant source also requires Julia.
 
+Add the checkout's `python/` directory to the notebook kernel's `PYTHONPATH` so notebooks in subdirectories can import `tools`. The shaped-pulse STFT notebook uses `NAME_DATA` for its external `pump_probe/run_01/` input and defaults to `pickle/`.
+
 Install `nbstripout` into the active environment and run `nbstripout --install --attributes .gitattributes` once per clone. The Git clean filter removes saved code outputs and execution counts when notebooks are staged.
